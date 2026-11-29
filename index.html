@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9ED9F2">
+<title>JomGerak — Preskripsi Aktiviti Fizikal</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Konsep D · Sawah Bertenaga — hijau padi, kuning matahari, terakota, langit; latar krim */
+:root{--g:#2F6B3A;--g2:#3FA34D;--gl:#E3F3D7;--sun:#FFC94D;--sun2:#F2B21B;--sunl:#FFF3C4;--ter:#E07A5F;--terl:#FDE3DA;--blue:#4D7CFE;--sky:#9ED9F2;
+--bg:#FFFBEA;--card:#fff;--ink:#2E2A1F;--mut:#7A7056;--line:#F1EAD2;--edge:#EADFC0;--r:24px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:120px}
+/* ---- header sawah ---- */
+.scene{position:relative;height:calc(190px + env(safe-area-inset-top));overflow:hidden}
+.scene svg.bgsv{position:absolute;inset:0;width:100%;height:100%}
+.scene .txt{position:absolute;left:20px;top:calc(46px + env(safe-area-inset-top))}
+.scene .k{font-size:14px;font-weight:600}.scene .n{font-size:26px;font-weight:800;line-height:1.1}
+.hbtns{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top));display:flex;gap:8px}
+.chip{background:#fff;border:0;border-radius:16px;padding:7px 11px;font-weight:800;font-size:13px;box-shadow:0 4px 12px rgba(110,90,40,.15);display:flex;align-items:center;gap:5px;cursor:pointer}
+.chip svg{width:18px;height:18px}
+.streak{position:absolute;right:16px;top:calc(60px + env(safe-area-inset-top))}
+.phead{display:flex;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) 18px 4px}
+.phead h1{font-size:25px;font-weight:800;margin:0;line-height:1.15}
+.phead .sub{font-size:13px;font-weight:700;color:var(--mut)}
+main{padding:0 14px}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin:12px 0;box-shadow:0 8px 24px rgba(110,90,40,.10)}
+.card h2{margin:0 0 10px;font-size:17px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h2 small{font-size:13px;font-weight:700;color:var(--g2)}
+.card h3{margin:14px 0 6px;font-size:15px;font-weight:800}
+.mut{color:var(--mut);font-size:14px}
+h3.sec{font-size:18px;font-weight:800;margin:18px 4px 8px;display:flex;justify-content:space-between;align-items:baseline}h3.sec small{font-size:13px;color:var(--g2)}
+/* ---- gelang ---- */
+.rings{display:flex;gap:14px;align-items:center;margin-top:-34px;position:relative}
+.rings svg{flex:none}
+.lg{flex:1;display:flex;flex-direction:column;gap:9px}
+.lg .r{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.lg .r i{width:12px;height:12px;border-radius:50%;flex:none}
+.lg .r b{margin-left:auto;font-size:14px;white-space:nowrap}
+.wk{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.3px}
+/* ---- misi ---- */
+.mis{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px}
+.mc{flex:0 0 46%;scroll-snap-align:start;border-radius:22px;padding:10px 10px 12px;background:#fff;box-shadow:0 4px 0 var(--edge);position:relative;cursor:pointer;border:0;text-align:left}
+.mc .pic{height:96px;border-radius:16px;margin-bottom:8px;overflow:hidden}
+.mc .pic svg{width:100%;height:100%}
+.mc .t{font-weight:800;font-size:15px;line-height:1.2}.mc .s{font-size:13px;color:var(--mut);font-weight:600;margin-top:2px}
+.ck{position:absolute;top:16px;right:16px;width:26px;height:26px;border-radius:50%;background:#fff;border:2.5px solid #D9CFAF;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff}
+.ck.on{background:var(--g2);border-color:var(--g2)}
+/* ---- butang ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:18px;padding:14px 18px;font-weight:800;font-size:16px;background:var(--g);color:#fff;cursor:pointer;text-decoration:none;box-shadow:0 5px 0 #1F4A27}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #1F4A27}
+.btn.sun{background:var(--sun);color:#5A430B;box-shadow:0 5px 0 #D69B12}
+.btn.ter{background:var(--ter);box-shadow:0 5px 0 #B85A42}
+.btn.soft{background:#fff;color:var(--g);box-shadow:0 4px 0 var(--edge)}
+.btn.blk{display:flex;width:100%}
+.btn.sm{padding:9px 13px;font-size:14px;border-radius:14px;box-shadow:0 3px 0 #1F4A27}
+.btn.sm.ter{box-shadow:0 3px 0 #B85A42}.btn.sm.soft{box-shadow:0 3px 0 var(--edge)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:16px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:800}.stat span{font-size:12px;color:var(--mut);font-weight:600}
+/* ---- notis ---- */
+.tip{border-radius:18px;padding:12px 14px;background:var(--sunl);font-size:14px;font-weight:600;color:#6B4F0E;display:flex;gap:10px;align-items:center;margin:12px 0}
+.tip .e{font-size:22px;flex:none;line-height:1}
+.tip>div,.tip>span:not(.e){flex:1}
+.chk.none{border-color:#B9DDA1;background:var(--gl)}
+.act{border-radius:20px;padding:13px 14px;margin:12px 0;border:2px solid}
+.act .h{font-weight:800;font-size:15px}.act p{font-size:14px;font-weight:600;margin:4px 0 0;line-height:1.4}
+.act .btn{margin-top:10px}
+.act.bad{background:var(--terl);border-color:#F3B8A6}.act.bad .h{color:#A2432A}
+.act.good{background:var(--gl);border-color:#B9DDA1}.act.good .h{color:var(--g)}
+.act.info{background:#E6F0FF;border-color:#B8CDF8}.act.info .h{color:#2F4FA8}
+.pill{display:inline-block;white-space:nowrap;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;background:var(--gl);color:var(--g);margin:2px 4px 2px 0}
+.pill.w{background:var(--sunl);color:#7A5B12}.pill.r{background:var(--terl);color:#A2432A}.pill.b{background:#E6F0FF;color:#2F4FA8}
+/* ---- bar navigasi ---- */
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:center;pointer-events:none}
+nav.tabs .in{pointer-events:auto;width:100%;max-width:560px;height:calc(80px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-radius:26px 26px 0 0;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -6px 20px rgba(110,90,40,.10)}
+nav.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;color:#A39878;padding:6px 4px;cursor:pointer;min-width:60px}
+nav.tabs button svg{width:26px;height:26px}
+nav.tabs button.on{color:var(--g)}
+nav.tabs .go{width:68px;height:68px;border-radius:50%;background:var(--g);margin-top:-42px;display:grid;place-items:center;box-shadow:0 6px 0 #1F4A27;border:5px solid var(--bg);min-width:0;padding:0}
+nav.tabs .go svg{width:26px;height:26px}
+/* ---- borang ---- */
+label.f{display:block;margin:12px 0 5px;font-weight:700;font-size:14px}
+input[type=text],input[type=number],input[type=date],input[type=password],select,textarea{width:100%;padding:13px 14px;border:2px solid var(--edge);border-radius:14px;background:#fff;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g2)}
+textarea{min-height:70px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px;border:2px solid var(--edge);border-radius:16px;margin:8px 0;cursor:pointer;background:#fff;font-weight:600;font-size:15px}
+.chk input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--g2)}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt button{flex:1 1 auto;border:2px solid var(--edge);background:#fff;border-radius:14px;padding:11px 10px;font-weight:700;font-size:14px;cursor:pointer}
+.opt button.on{border-color:var(--g2);background:var(--gl);color:var(--g)}
+.seg{display:flex;background:var(--line);border-radius:14px;padding:4px;font-size:14px;font-weight:700}
+.seg button{flex:1;text-align:center;padding:8px;border-radius:10px;color:var(--mut);border:0;background:none;font-weight:700;cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+/* ---- jadual ---- */
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center}
+table.t th{font-size:12px;color:var(--mut);font-weight:700}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td.r{text-align:right}
+table.t tr.cur td{background:var(--gl);font-weight:800}
+.fitt td:first-child{font-weight:700;width:38%}
+/* ---- hari minggu ---- */
+.days{display:flex;gap:6px;margin:12px 0 0}
+.d{flex:1;border-radius:16px;padding:8px 0;text-align:center;font-size:11px;font-weight:700;background:#fff;color:var(--mut);box-shadow:0 3px 0 var(--edge)}
+.d b{display:block;font-size:16px;color:var(--ink)}.d i{display:block;width:8px;height:8px;border-radius:50%;margin:5px auto 0;background:#E5DCC0}
+.d.on{background:var(--g);color:#cfe6cf}.d.on b{color:#fff}
+/* ---- panduan ---- */
+.ex{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
+.ex:last-child{border-bottom:0}
+.ex .fg{width:84px;height:84px;flex:none;border-radius:18px;overflow:hidden}
+.ex .fg svg{width:100%;height:100%}
+.ex .nm{font-weight:800;font-size:16px}
+.ill{height:220px;border-radius:26px;overflow:hidden;margin:6px 0 4px}
+.ill svg{width:100%;height:100%}
+.step{display:flex;gap:12px;align-items:flex-start;margin:12px 0 0;font-size:16px;font-weight:600;line-height:1.4}
+.step b{width:32px;height:32px;border-radius:50%;background:var(--sun);display:grid;place-items:center;flex:none;font-size:15px}
+.sets{background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 var(--edge);margin-top:14px;border:2px solid var(--line)}
+.sets .h{font-size:14px;font-weight:800;display:flex;justify-content:space-between}.sets .h span{color:var(--mut)}
+.dots{display:flex;gap:10px;margin-top:10px}
+.dots button{width:50px;height:50px;border-radius:50%;border:3px solid #D9CFAF;display:grid;place-items:center;font-weight:800;color:#A39878;background:#fff;font-size:16px;cursor:pointer}
+.dots button.on{background:var(--g2);border-color:var(--g2);color:#fff}
+/* ---- log ---- */
+.logi{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.logi:last-child{border-bottom:0}
+.logi .right{display:flex;align-items:center;gap:6px;text-align:right}
+.x{border:0;background:none;color:var(--ter);font-size:18px;padding:0 4px;cursor:pointer}
+/* ---- foto ---- */
+.cmpg{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.cmpg .im{border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:var(--line);display:grid;place-items:center;color:var(--mut);font-size:12px;font-weight:700}
+.cmpg .im img{width:100%;height:100%;object-fit:cover}
+.cmpg .vl{font-size:12px;font-weight:800;color:var(--mut);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+.cmpg .hd{text-align:center;font-size:13px;font-weight:800}
+.psel select{font-size:14px;padding:10px 8px}
+.pset{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.pset:last-child{border-bottom:0}
+.pset .th{width:48px;height:64px;border-radius:10px;overflow:hidden;background:var(--line);flex:none;display:grid;place-items:center;font-size:18px;cursor:pointer}
+.pset .th img{width:100%;height:100%;object-fit:cover}
+.camfs{position:fixed;inset:0;background:#111;z-index:70;display:flex;flex-direction:column;color:#fff}
+.camfs .bar{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;gap:10px}
+.camfs .bar b{font-size:17px}
+.camfs .cv{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.camfs .frame{position:relative;height:100%;max-width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:18px;background:#000}
+.camfs video,.camfs .frame img{width:100%;height:100%;object-fit:cover;display:block}
+.camfs .mirror{transform:scaleX(-1)}
+.camfs .guide circle,.camfs .guide path{transition:stroke .2s}
+.camfs .guide.ok circle,.camfs .guide.ok path:not(.ln){stroke:#4ADE80;stroke-dasharray:none;stroke-width:5;opacity:1}
+.camfs .guide.ok text{fill:#4ADE80}
+.camfs .auto{height:44px;border-radius:22px;border:0;padding:0 14px;font-weight:800;font-size:13px;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
+.camfs .auto.on{background:#3FA34D}
+.camfs .cd.go{color:#4ADE80}
+.camfs .guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.camfs .cd{position:absolute;inset:0;display:grid;place-items:center;font-size:120px;font-weight:800;text-shadow:0 4px 20px rgba(0,0,0,.6);pointer-events:none}
+.camfs .hint{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(0,0,0,.55);border-radius:12px;padding:8px 10px;font-size:13px;font-weight:600;text-align:center}
+.camfs .ctl{display:flex;align-items:center;justify-content:space-around;padding:14px 10px calc(18px + env(safe-area-inset-bottom))}
+.camfs .rb{width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.camfs .shut{width:78px;height:78px;border-radius:50%;border:6px solid #fff;background:var(--sun);cursor:pointer}
+.camfs .shut:active{transform:scale(.94)}
+.photos .ph span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 6px;font-weight:600}
+.photos .ph.sel{outline:4px solid var(--sun)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp img{width:100%;border-radius:14px;aspect-ratio:3/4;object-fit:cover}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.badge{text-align:center;font-size:12px;font-weight:700;color:var(--mut)}
+.badge .hx{width:64px;height:70px;margin:0 auto 6px;display:grid;place-items:center;font-size:26px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#EFE8D2;filter:grayscale(1);opacity:.55}
+.badge.on{color:var(--ink)}.badge.on .hx{filter:none;opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:600;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chart{width:100%;display:block}
+/* ---- lembaran ---- */
+.ovl{position:fixed;inset:0;background:rgba(46,42,31,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:10px 16px calc(24px + env(safe-area-inset-bottom))}
+.sheet .grab{width:44px;height:5px;border-radius:5px;background:#D9CFAF;margin:0 auto 12px}
+.sheet h2{margin:0 0 8px;font-size:21px;font-weight:800}
+.sess{text-align:center}
+.sess .clock{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--g);line-height:1.1}
+.sess .stp{font-size:30px;font-weight:800}
+.pbar{height:16px;background:var(--line);border-radius:10px;overflow:hidden}
+.pbar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--g2) 0 14px,#4DB85B 14px 28px);border-radius:10px;transition:width .4s}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:.3s;z-index:60;pointer-events:none;width:max-content;max-width:90vw;text-align:center;border-radius:18px}
+#toast.on{opacity:1}
+.wz{display:flex;gap:6px;margin-bottom:14px}.wz i{flex:1;height:6px;border-radius:6px;background:var(--edge)}.wz i.on{background:var(--g2)}
+.right{text-align:right}.ctr{text-align:center}
+#splash{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;transition:opacity .5s, transform .5s;cursor:pointer}
+#splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#splash svg.bgsv{position:absolute;inset:0;width:100%;height:100%}
+#splash .in{position:relative;z-index:1;padding:0 28px;margin-top:-12vh}
+#splash .ico{width:112px;height:112px;border-radius:30px;box-shadow:0 14px 30px rgba(47,107,58,.35);animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+#splash h1{font-size:38px;font-weight:800;margin:16px 0 0;color:var(--g);letter-spacing:-.5px;animation:up .6s .2s both}
+#splash .hi{font-size:18px;font-weight:700;margin-top:4px;animation:up .6s .35s both}
+#splash .q{font-size:15px;font-weight:600;color:#5A4E30;margin:18px auto 0;max-width:320px;line-height:1.45;animation:up .6s .5s both}
+#splash .dots{display:flex;gap:7px;justify-content:center;margin-top:22px}
+#splash .dots i{width:9px;height:9px;border-radius:50%;background:var(--g2);animation:bob 1s infinite}
+#splash .dots i:nth-child(2){animation-delay:.15s;background:var(--sun2)}#splash .dots i:nth-child(3){animation-delay:.3s;background:var(--ter)}
+#splash .ft{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;font-size:12px;font-weight:700;color:#fff;z-index:1;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+@keyframes pop{from{transform:scale(.4) rotate(-10deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.inst{text-align:left;display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#2F6B3A,#3FA34D);color:#fff;border-radius:22px;padding:14px;margin:12px 0;box-shadow:0 8px 20px rgba(47,107,58,.25)}
+.inst img{width:52px;height:52px;border-radius:14px;flex:none;background:#fff}
+.inst b{font-size:15px}.inst p{margin:2px 0 0;font-size:13px;opacity:.9}
+.inst .btn{padding:10px 14px;font-size:14px;box-shadow:0 3px 0 #D69B12}
+#print{display:none}
+@media (prefers-reduced-motion:reduce){svg animate{display:none}}
+@media print{
+ body{background:#fff}
+ #app,nav.tabs,#toast,.ovl{display:none!important}
+ #print{display:block;font-size:12pt;padding:10mm;text-align:justify;font-family:Montserrat,Arial,sans-serif}
+ #print h1{font-size:16pt;margin:0 0 4px}
+ #print table{width:100%;border-collapse:collapse;margin:8px 0}
+ #print td,#print th{border:1px solid #999;padding:4px 6px;font-size:11pt}
+ #print td.n,#print th.n{text-align:center}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="tabs" id="tabs" style="display:none"><div class="in"></div></nav>
+<div id="toast"></div>
+<div id="print"></div>
+<input type="file" id="fileImport" accept="application/json" style="display:none">
+<input type="file" id="filePhoto" accept="image/*" style="display:none">
+
+<script>
+/* =====================================================================
+   JomGerak — Preskripsi Aktiviti Fizikal (Unit NCD JKN Kedah)
+   Unit NCD, Jabatan Kesihatan Negeri Kedah
+   Semua data disimpan dalam telefon pengguna (localStorage + IndexedDB).
+   ===================================================================== */
+const CONFIG = {
+  appName: 'JomGerak',
+  emergency: '999',
+  // Pautan video panduan. Gantikan dengan pautan video KKM/JKN sendiri. Jika kosong, butang membuka carian YouTube.
+  videos: { walk:'', cycle:'', seatmarch:'', water:'', sitstand:'', wallpush:'', calf:'', kneeext:'', curl:'', bridge:'', onelegs:'', tandem:'', calfstr:'', hamstr:'' },
+  version: '1.7.0'
+};
+
+/* ---------- STATE ---------- */
+const KEY = 'mygerak_v1';
+let S = (()=>{ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } })();
+if (!S.profile && S._bak){ S.profile = S._bak; delete S._bak; }
+S.lang ??= 'bm'; S.logs ??= []; S.steps ??= {}; S.weights ??= []; S.clinic ??= null;
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ toast(L('Storan telefon penuh','Phone storage full')); } }
+const L = (bm,en) => S.lang === 'en' ? en : bm;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+let TAB = 'home', RANGE = '3m', GFILTER = 'mine';
+
+/* ---------- TARIKH ---------- */
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today = () => ymd(new Date());
+const dnum = s => { const [y,m,d] = s.split('-').map(Number); return Math.round(Date.UTC(y,m-1,d)/864e5); };
+const fromDnum = n => { const d = new Date(n*864e5); return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate()); };
+const weekIdx = s => Math.floor((dnum(s) - dnum(S.profile.start))/7);
+const MON = {bm:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+const DAY = {bm:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
+const fdate = s => { const [y,m,d] = s.split('-').map(Number); return d+' '+MON[S.lang][m-1]+' '+y; };
+const fshort = s => { const [y,m,d] = s.split('-').map(Number); return d+'/'+m; };
+const r5 = n => Math.round(n/5)*5;
+const num = n => (+n).toLocaleString('en-US');
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2200); }
+function greet(){ const h = new Date().getHours(); return h<12 ? L('Selamat pagi','Good morning') : h<15 ? L('Selamat tengah hari','Good afternoon') : h<19 ? L('Selamat petang','Good evening') : L('Selamat malam','Good evening'); }
+
+/* =====================================================================
+   PENILAIAN PROFIL & ENJIN PRESKRIPSI
+   ===================================================================== */
+function assess(p){
+  const bmi = p.weight / Math.pow(p.height/100, 2);
+  const f = {
+    elderly: p.age >= 65, obese: bmi >= 27.5, hypo: !!(p.insulin || p.su), retino: !!p.retino, neuro: !!p.neuro, ulcer: !!p.ulcer,
+    cvd: !!(p.cvd || p.hf), ckd: !!p.ckd, joint: !!p.joint, fall: !!(p.fall || p.age >= 65), bp: !!p.bpHigh
+  };
+  const red = [];
+  if (p.rfChest)  red.push(L('Sakit/sesak dada semasa aktiviti','Chest pain/tightness on exertion'));
+  if (p.rfFaint)  red.push(L('Pitam/pening teruk','Fainting/severe dizziness'));
+  if (p.ulcer)    red.push(L('Luka/ulser kaki aktif','Active foot ulcer/wound'));
+  if (p.rfBP)     red.push(L('Tekanan darah ≥180/110','BP ≥180/110'));
+  if (p.rfEye)    red.push(L('Pendarahan mata / laser mata dalam 3 bulan','Eye bleed / eye laser within 3 months'));
+  if (p.rfHeart)  red.push(L('Serangan jantung/strok/pembedahan jantung dalam 3 bulan','Heart attack/stroke/heart surgery within 3 months'));
+  if (p.hf && p.rfHFsym) red.push(L('Sesak nafas/bengkak kaki bertambah','Worsening breathlessness/leg swelling'));
+  const slow = f.elderly || f.obese || f.cvd || f.neuro || f.retino || f.joint || f.ckd || (+p.curMin||0) < 30;
+  const cats = [];
+  if (!slow) cats.push({t:L('Standard','Standard'), c:''});
+  if (f.elderly) cats.push({t:L('Warga emas','Older adult'), c:'b'});
+  if (f.obese) cats.push({t:L('Obes','Obese'), c:'w'});
+  if (f.cvd || f.ckd || f.retino || f.neuro) cats.push({t:L('Ada komplikasi','Has complications'), c:'w'});
+  if (f.hypo) cats.push({t:L('Risiko hipoglisemia','Hypoglycaemia risk'), c:'r'});
+  return { bmi, f, red, slow, cats };
+}
+function params(){
+  const p = S.profile, A = assess(p), c = S.clinic || {};
+  const base = Math.max(0, +p.curMin || 0);
+  const pending = A.red.length > 0 && !c.cleared;
+  let start, inc, goal3, goal6;
+  if (pending){ start = 30; inc = 0; goal3 = 30; goal6 = 30; }
+  else {
+    inc = A.slow ? 10 : 15;
+    start = r5(Math.max(A.slow ? 40 : 60, Math.min(base, 150)));
+    if (base >= 150){ goal3 = Math.min(300, r5(base + 30)); goal6 = Math.min(300, r5(base + 60)); }
+    else { goal3 = 150; goal6 = A.f.obese ? 200 : 150; }
+  }
+  if (c.start) start = +c.start; if (c.inc !== undefined && c.inc !== '') inc = +c.inc;
+  if (c.goal3) goal3 = +c.goal3; if (c.goal6) goal6 = +c.goal6;
+  goal6 = Math.max(goal6, goal3);
+  const sBase = +p.curSteps || 3000;
+  let sGoal6 = A.f.neuro ? 5000 : (A.f.elderly || A.f.cvd) ? 6000 : 7500;
+  if (sBase >= sGoal6) sGoal6 = Math.min(10000, sBase + 1000);
+  if (pending) sGoal6 = Math.min(sGoal6, sBase + 500);
+  if (c.steps6) sGoal6 = +c.steps6;
+  const sGoal3 = Math.min(sGoal6, sBase + 500*6);
+  const days = +c.days || 5;
+  const resist = pending ? false : (c.resist === undefined ? true : !!c.resist);
+  const balance = A.f.fall || A.f.neuro;
+  return { A, pending, base, start, inc, goal3, goal6, sBase, sGoal3, sGoal6, days, resist, balance, c };
+}
+function aeroT(level, P=params()){
+  const t12 = Math.min(P.goal3, P.start + P.inc*12);
+  if (level <= 12) return Math.min(P.goal3, P.start + P.inc*level);
+  return Math.min(P.goal6, t12 + P.inc*(level-12));
+}
+function stepT(level, P=params()){
+  const s12 = Math.min(P.sGoal3, P.sBase + 500*6);
+  if (level <= 12) return Math.min(P.sGoal3, P.sBase + 500*Math.floor(level/2));
+  return Math.min(P.sGoal6, s12 + 500*Math.floor((level-12)/2));
+}
+function resT(level, P=params()){
+  if (!P.resist) return {freq:0, sets:0, reps:'—'};
+  const slow = P.A.slow;
+  return { freq: (level >= 12 && !slow) ? 3 : 2, sets: level < 4 ? 1 : (level < 8 || slow) ? 2 : 3, reps: level < 4 ? '10–12' : '12–15' };
+}
+function intensity(level, P=params()){
+  if (P.pending) return {t:L('Ringan sahaja','Light only'), rpe:'2–3', talk:L('Boleh bercakap & menyanyi','Can talk and sing')};
+  if (level < 4) return {t:L('Ringan → sederhana','Light → moderate'), rpe:'3–4', talk:L('Boleh bercakap selesa','Can talk comfortably')};
+  if (level >= 12 && !P.A.slow) return {t:L('Sederhana–cergas','Moderate–vigorous'), rpe:'5–7', talk:L('Bercakap ayat pendek','Short phrases only')};
+  return {t:L('Sederhana','Moderate'), rpe:'4–6', talk:L('Boleh bercakap, tak boleh menyanyi','Can talk, cannot sing')};
+}
+function rxFor(level){
+  const P = params(), m = aeroT(level,P);
+  return { level, min:m, perSess: Math.max(10, Math.ceil(m/P.days/5)*5), days:P.days, steps:stepT(level,P), res:resT(level,P), int:intensity(level,P) };
+}
+
+/* ---------- SASARAN BERAT ----------
+   Sasaran 6 bulan = yang lebih realistik (penurunan lebih kecil) antara berat pada BMI 22.9
+   dan penurunan 10% daripada berat mula. Sasaran 3 bulan = separuh jalan. */
+function wGoal(){
+  const p = S.profile, c = S.clinic || {}, h2 = Math.pow(p.height/100, 2);
+  const first = S.weights.filter(w=>w.date>=p.start).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  const w0 = +(p.w0 || (first && first.kg) || p.weight), bmi0 = w0/h2;
+  const ideal = Math.round(22.9*h2*10)/10, loss10 = Math.round(w0*0.9*10)/10;
+  const last = [...S.weights].sort((a,b)=>a.date.localeCompare(b.date)).at(-1), cur = last ? +last.kg : w0;
+  let mode = bmi0 < 18.5 ? 'under' : bmi0 <= 22.9 ? 'keep' : 'lose', t6 = null, basis = '';
+  if (mode === 'lose'){ t6 = Math.max(ideal, loss10); basis = t6 === ideal ? 'ideal' : '10'; }
+  if (c.wt6){ t6 = +c.wt6; mode = 'lose'; basis = 'clinic'; }
+  const t3 = t6 != null ? Math.round((w0 - (w0 - t6)/2)*10)/10 : null;
+  const exp = d => t6 == null ? null : Math.round((w0 - (w0 - t6) * Math.min(1, Math.max(0, (dnum(d) - dnum(p.start))/182)))*10)/10;
+  const lost = Math.round((w0 - cur)*10)/10, need = t6 != null ? Math.round((w0 - t6)*10)/10 : 0;
+  return { w0, bmi0, ideal, loss10, t6, t3, mode, basis, cur, lost, need, exp, h2, waistT: p.sex==='P' ? 80 : 90 };
+}
+
+/* ---------- RINGKASAN MINGGUAN (titrasi adaptif) ---------- */
+const AERO = ['walk','cycle','seatmarch','water','aero_other'];
+const RES  = ['sitstand','wallpush','calf','kneeext','curl','bridge','res_routine','res_other'];
+const BAL  = ['onelegs','tandem','calfstr','hamstr','bal_routine','bal_other'];
+function weeks(){
+  const P = params(), now = weekIdx(today()), n = Math.max(26, now+1);
+  const W = Array.from({length:n}, (_,i)=>({w:i, min:0, sess:0, res:0, bal:0, stepSum:0, stepDays:0, resDays:new Set()}));
+  for (const g of S.logs){ const i = weekIdx(g.date); if (i<0 || i>=n) continue; const x=W[i];
+    if (AERO.includes(g.act)) { x.min += +g.min||0; x.sess++; }
+    else if (RES.includes(g.act)) x.resDays.add(g.date);
+    else x.bal++;
+  }
+  for (const [d,v] of Object.entries(S.steps)){ const i = weekIdx(d); if (i<0||i>=n) continue; W[i].stepSum += +v; W[i].stepDays++; }
+  let level = 0;
+  for (const x of W){
+    x.res = x.resDays.size;
+    x.level = level; x.target = aeroT(level,P); x.sched = aeroT(x.w,P); x.stepTarget = stepT(level,P);
+    x.steps = x.stepDays ? Math.round(x.stepSum/x.stepDays) : null;
+    x.pct = x.target ? x.min/x.target : 0;
+    if (x.w < now && x.pct >= 0.8) level++;
+  }
+  return { W, now, P };
+}
+function streakDays(){ let s=0, t=dnum(today()); const set=new Set(S.logs.map(g=>g.date)); if(!set.has(today())) t--; while(set.has(fromDnum(t))){ s++; t--; } return s; }
+
+/* =====================================================================
+   WATAK & ILUSTRASI SENAMAN
+   ===================================================================== */
+const ST = {h:[60,25],n:[60,38],hp:[60,75],lk:[58,101],lf:[57,128],rk:[62,101],rf:[63,128],le:[56,57],lh:[57,75],re:[64,57],rh:[63,75]};
+const P2 = o => Object.assign({}, ST, o);
+const CHAIR = '<path d="M40 88h32M42 88V48M42 88v40M70 88v40" stroke="#8A5A3B" stroke-width="5" fill="none" stroke-linecap="round"/>';
+const CHAIR_L = '<path d="M26 88h30M28 88V48M28 88v40M54 88v40" stroke="#8A5A3B" stroke-width="5" fill="none" stroke-linecap="round"/>';
+const CHAIR_R = '<path d="M86 60v68M86 60h14M100 60v68" stroke="#8A5A3B" stroke-width="5" fill="none" stroke-linecap="round"/>';
+const WALL = '<rect x="102" y="0" width="18" height="130" fill="#F4E7CF"/><path d="M102 0v130" stroke="#D8C39C" stroke-width="3"/>';
+const BG = {
+  aero:['#CDEBF7','#E8F6E1','<path d="M-200 120 Q -40 108 60 118 T 320 116 V200 H-200z" fill="#B7D96B"/><rect x="-200" y="128" width="520" height="80" fill="#8CC04F"/>'],
+  res:['#FDE9DF','#FFF6E6','<rect x="-200" y="128" width="520" height="80" fill="#C9A77A"/>'],
+  bal:['#E3F3D7','#F6FBEF','<rect x="-200" y="128" width="520" height="80" fill="#C9A77A"/>'],
+  water:['#CDEBF7','#CDEBF7','']
+};
+const EX = [
+ {id:'walk', cat:'aero', nm:['Jalan pantas','Brisk walking'],
+  a:P2({lk:[52,101],lf:[46,127],rk:[67,101],rf:[73,127],le:[54,56],lh:[50,72],re:[66,56],rh:[72,70]}),
+  b:P2({lk:[67,101],lf:[73,127],rk:[52,101],rf:[46,127],le:[66,56],lh:[72,70],re:[54,56],rh:[50,72]}),
+  st:[['Berdiri tegak, pandang ke hadapan, bahu santai.','Stand tall, look ahead, shoulders relaxed.'],['Langkah lebih laju daripada biasa, hayun tangan.','Walk faster than usual, swing your arms.'],['Mula 5 minit perlahan, tamat 5 minit perlahan.','Start with 5 min slow, end with 5 min slow.']],
+  cau:['Pakai kasut bertutup & stokin. Elak tengah hari yang panas. Semak kaki selepas berjalan.','Wear closed shoes & socks. Avoid the midday heat. Check feet after walking.'], avoid:['ulcer'], yt:'senaman jalan pantas pesakit diabetes'},
+ {id:'cycle', cat:'aero', nm:['Berbasikal / basikal statik','Cycling / stationary bike'],
+  a:{h:[58,30],n:[58,43],hp:[54,80],lk:[72,72],lf:[74,98],rk:[68,90],rf:[64,112],le:[72,52],lh:[86,57],re:[72,54],rh:[86,58]},
+  b:{h:[58,30],n:[58,43],hp:[54,80],lk:[68,90],lf:[64,112],rk:[72,72],rf:[74,98],le:[72,52],lh:[86,57],re:[72,54],rh:[86,58]},
+  prop:'<path d="M46 84h16M54 84l8 42M88 56l-6 40M62 126h-26M62 126h26" stroke="#8A5A3B" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="68" cy="105" r="10" stroke="#8A5A3B" stroke-width="4" fill="none"/>',
+  st:[['Laraskan tempat duduk: lutut sedikit bengkok semasa pedal di bawah.','Adjust the seat: knee slightly bent at the bottom.'],['Kayuh pada rentak sekata, rintangan ringan dahulu.','Pedal steadily, light resistance first.'],['Sesuai untuk lutut sakit, obes atau masalah kaki.','Good for sore knees, obesity or foot problems.']],
+  cau:['Pilihan baik jika ada neuropati kaki (kurang tekanan pada tapak kaki).','Good option with foot neuropathy (less pressure on soles).'], avoid:[], yt:'senaman basikal statik warga emas'},
+ {id:'seatmarch', cat:'aero', nm:['Kawad duduk','Seated marching'],
+  a:{h:[52,30],n:[52,43],hp:[52,85],lk:[72,76],lf:[74,104],rk:[74,88],rf:[75,128],le:[48,60],lh:[60,72],re:[58,58],rh:[66,46]},
+  b:{h:[52,30],n:[52,43],hp:[52,85],lk:[74,88],lf:[75,128],rk:[72,76],rf:[74,104],le:[58,58],lh:[66,46],re:[48,60],rh:[60,72]},
+  prop:CHAIR, bg:'res',
+  st:[['Duduk tegak di hujung kerusi yang stabil.','Sit tall near the front of a sturdy chair.'],['Angkat lutut bergilir-gilir seperti berkawad, hayun tangan.','Lift knees alternately like marching, swing arms.'],['Lakukan 2–5 minit, rehat, ulang.','Do 2–5 minutes, rest, repeat.']],
+  cau:['Sesuai untuk warga emas, risiko jatuh, ulser kaki atau sakit lutut.','Suitable for older adults, fall risk, foot ulcer or knee pain.'], avoid:[], yt:'senaman atas kerusi warga emas'},
+ {id:'water', cat:'aero', nm:['Berenang / senaman air','Swimming / water exercise'],
+  a:{h:[24,64],n:[36,68],hp:[72,72],lk:[90,68],lf:[110,66],rk:[90,76],rf:[110,80],le:[28,56],lh:[16,50],re:[46,80],rh:[58,84]},
+  b:{h:[24,64],n:[36,68],hp:[72,72],lk:[90,76],lf:[110,80],rk:[90,68],rf:[110,66],le:[46,80],lh:[58,84],re:[28,56],rh:[16,50]},
+  prop:'<rect x="-200" y="74" width="520" height="140" fill="#7CC4E8" opacity=".55"/><path d="M-200 74h520" stroke="#4BA3D3" stroke-width="3"/>', bg:'water', noGround:true,
+  st:[['Berenang perlahan atau berjalan dalam air paras pinggang.','Swim slowly or walk in waist-deep water.'],['Air menyokong berat badan — kurang tekanan pada sendi.','Water supports body weight — less joint stress.']],
+  cau:['JANGAN jika ada luka/ulser kaki. Pakai kasut air.','Do NOT do with a foot wound/ulcer. Wear water shoes.'], avoid:['ulcer'], yt:'senaman dalam air aqua aerobic'},
+ {id:'sitstand', cat:'res', nm:['Duduk-bangun kerusi','Sit-to-stand'],
+  a:{h:[46,32],n:[46,45],hp:[44,86],lk:[66,88],lf:[66,128],rk:[68,88],rf:[68,128],le:[56,54],lh:[48,62],re:[58,54],rh:[50,62]},
+  b:{h:[60,22],n:[60,35],hp:[57,73],lk:[64,100],lf:[66,128],rk:[66,100],rf:[68,128],le:[70,46],lh:[62,54],re:[72,46],rh:[64,54]},
+  prop:CHAIR_L,
+  st:[['Duduk, kaki rata di lantai selebar bahu.','Sit with feet flat, shoulder-width apart.'],['Silang tangan di dada, bangun berdiri tanpa guna tangan.','Cross arms over chest, stand up without using hands.'],['Duduk semula perlahan. Kira 1-2-3.','Sit back down slowly. Count 1-2-3.']],
+  cau:['Jika sukar, guna tangan pada pemegang kerusi. Hembus nafas semasa bangun.','If hard, use the armrests. Breathe out as you stand.'], avoid:[], yt:'senaman sit to stand kerusi'},
+ {id:'wallpush', cat:'res', nm:['Tolak dinding','Wall push-up'],
+  a:{h:[84,30],n:[78,40],hp:[60,80],lk:[50,104],lf:[42,128],rk:[52,104],rf:[44,128],le:[90,44],lh:[102,44],re:[90,46],rh:[102,46]},
+  b:{h:[90,34],n:[85,44],hp:[64,82],lk:[52,105],lf:[42,128],rk:[54,105],rf:[44,128],le:[88,60],lh:[102,46],re:[89,61],rh:[102,48]},
+  prop:WALL,
+  st:[['Berdiri selangkah dari dinding, tapak tangan di dinding paras bahu.','Stand a step from the wall, palms at shoulder height.'],['Bengkokkan siku, bawa dada ke dinding.','Bend elbows, bring chest towards the wall.'],['Tolak kembali. Badan kekal lurus.','Push back. Keep body straight.']],
+  cau:['Jangan tahan nafas.','Do not hold your breath.'], avoid:[], yt:'senaman wall push up warga emas'},
+ {id:'calf', cat:'res', nm:['Jengket tumit','Heel raise'],
+  a:P2({rh:[88,62],re:[74,58]}),
+  b:{h:[60,19],n:[60,32],hp:[60,69],lk:[58,95],lf:[57,124],rk:[62,95],rf:[63,124],le:[56,51],lh:[57,69],re:[74,52],rh:[88,58]},
+  prop:CHAIR_R,
+  st:[['Berdiri berpaut pada belakang kerusi.','Stand holding the back of a chair.'],['Angkat tumit perlahan, berdiri atas hujung jari kaki.','Slowly rise onto your toes.'],['Turun perlahan. Ulang.','Lower slowly. Repeat.']],
+  cau:['Elak jika ada ulser/luka di tapak kaki.','Avoid with an ulcer/wound on the sole.'], avoid:['ulcer'], yt:'senaman heel raise calf raise kerusi'},
+ {id:'kneeext', cat:'res', nm:['Luruskan lutut (duduk)','Seated knee extension'],
+  a:{h:[52,30],n:[52,43],hp:[52,85],lk:[74,88],lf:[75,128],rk:[76,88],rf:[77,128],le:[50,62],lh:[60,82],re:[54,62],rh:[64,84]},
+  b:{h:[52,30],n:[52,43],hp:[52,85],lk:[74,88],lf:[75,128],rk:[78,86],rf:[106,82],le:[50,62],lh:[60,82],re:[54,62],rh:[64,84]},
+  prop:CHAIR,
+  st:[['Duduk tegak, pegang sisi kerusi.','Sit tall, hold the sides of the chair.'],['Luruskan satu kaki ke hadapan, tahan 2 saat.','Straighten one leg, hold 2 seconds.'],['Turunkan perlahan, tukar kaki.','Lower slowly, switch legs.']],
+  cau:['Boleh tambah beban buku lali (pasir dalam stokin) bila sudah mudah.','Add an ankle weight (e.g., sand in a sock) once easy.'], avoid:[], yt:'senaman seated knee extension'},
+ {id:'curl', cat:'res', nm:['Angkat botol air','Water-bottle curl'],
+  a:P2({le:[56,57],lh:[57,76],re:[64,57],rh:[63,76]}),
+  b:P2({le:[57,58],lh:[66,44],re:[63,58],rh:[70,45]}),
+  st:[['Pegang botol air 500 ml–1.5 L di kedua-dua tangan.','Hold a 500 ml–1.5 L water bottle in each hand.'],['Bengkokkan siku, angkat botol ke paras bahu.','Bend elbows, lift to shoulder level.'],['Turunkan perlahan.','Lower slowly.']],
+  cau:['Siku rapat di sisi badan. Jangan tahan nafas.','Keep elbows at your sides. Do not hold your breath.'], avoid:[], yt:'senaman botol air bicep curl'},
+ {id:'bridge', cat:'res', nm:['Angkat punggung','Glute bridge'],
+  a:{h:[18,116],n:[30,120],hp:[66,122],lk:[84,102],lf:[96,126],rk:[85,103],rf:[97,126],le:[44,124],lh:[56,125],re:[45,124],rh:[57,125]},
+  b:{h:[18,116],n:[30,118],hp:[66,104],lk:[86,98],lf:[96,126],rk:[87,99],rf:[97,126],le:[44,124],lh:[56,125],re:[45,124],rh:[57,125]},
+  prop:'<rect x="4" y="124" width="112" height="6" rx="3" fill="#7CB8A0"/>',
+  st:[['Baring terlentang, lutut bengkok, tapak kaki rata.','Lie on your back, knees bent, feet flat.'],['Angkat punggung sehingga badan lurus dari bahu ke lutut.','Lift hips until straight from shoulders to knees.'],['Tahan 2 saat, turun perlahan.','Hold 2 seconds, lower slowly.']],
+  cau:['Lakukan di atas tikar. Bangun perlahan selepas baring.','Use a mat. Get up slowly afterwards.'], avoid:[], yt:'senaman glute bridge pemula'},
+ {id:'onelegs', cat:'bal', nm:['Berdiri sebelah kaki','Single-leg stand'],
+  a:P2({re:[74,58],rh:[88,62]}),
+  b:P2({re:[74,58],rh:[88,62],rk:[72,94],rf:[68,112]}),
+  prop:CHAIR_R,
+  st:[['Berdiri berpaut pada kerusi.','Stand holding a chair.'],['Angkat sebelah kaki, tahan 10–30 saat.','Lift one foot, hold 10–30 seconds.'],['Tukar kaki. Bila stabil, kurangkan pautan tangan.','Switch legs. When steady, hold on more lightly.']],
+  cau:['Sentiasa dekat kerusi/dinding untuk keselamatan.','Always stay near a chair/wall.'], avoid:[], yt:'senaman imbangan warga emas berdiri satu kaki'},
+ {id:'tandem', cat:'bal', nm:['Jalan tumit-ke-jari','Heel-to-toe walk'],
+  a:P2({lk:[56,101],lf:[52,127],rk:[63,101],rf:[66,127],le:[46,58],lh:[34,62],re:[74,58],rh:[86,62]}),
+  b:P2({lk:[63,101],lf:[66,127],rk:[56,101],rf:[52,127],le:[46,58],lh:[34,62],re:[74,58],rh:[86,62]}),
+  prop:WALL,
+  st:[['Berjalan di sebelah dinding.','Walk alongside a wall.'],['Letak tumit kaki hadapan betul-betul di depan jari kaki belakang.','Place the front heel right in front of the back toes.'],['Ambil 10–20 langkah.','Take 10–20 steps.']],
+  cau:['Lakukan dengan seseorang di sisi jika berisiko jatuh.','Have someone beside you if at risk of falling.'], avoid:[], yt:'senaman heel to toe walk imbangan'},
+ {id:'calfstr', cat:'bal', nm:['Regangan betis','Calf stretch'],
+  a:{h:[82,30],n:[78,42],hp:[64,78],lk:[76,100],lf:[82,128],rk:[54,103],rf:[44,128],le:[90,48],lh:[102,46],re:[90,50],rh:[102,48]},
+  b:{h:[86,33],n:[82,45],hp:[66,80],lk:[80,101],lf:[82,128],rk:[55,104],rf:[42,128],le:[92,54],lh:[102,48],re:[92,56],rh:[102,50]},
+  prop:WALL,
+  st:[['Tangan di dinding, satu kaki ke belakang, tumit di lantai.','Hands on wall, one leg back, heel down.'],['Bengkokkan lutut hadapan sehingga terasa regangan betis belakang.','Bend the front knee until the back calf stretches.'],['Tahan 20–30 saat, tukar kaki.','Hold 20–30 seconds, switch.']],
+  cau:['Regangan tidak sepatutnya sakit.','Stretching should not hurt.'], avoid:[], yt:'regangan betis dinding calf stretch'},
+ {id:'hamstr', cat:'bal', nm:['Regangan paha belakang','Seated hamstring stretch'],
+  a:{h:[52,30],n:[52,43],hp:[52,85],lk:[74,88],lf:[75,128],rk:[80,90],rf:[106,124],le:[56,60],lh:[66,78],re:[58,60],rh:[70,80]},
+  b:{h:[64,38],n:[61,50],hp:[52,85],lk:[74,88],lf:[75,128],rk:[80,90],rf:[106,124],le:[70,66],lh:[82,86],re:[72,66],rh:[86,88]},
+  prop:CHAIR,
+  st:[['Duduk di hujung kerusi, luruskan satu kaki, tumit di lantai.','Sit at the chair edge, straighten one leg, heel down.'],['Bongkok ke hadapan dari pinggul dengan belakang lurus.','Lean forward from the hips, back straight.'],['Tahan 20–30 saat, tukar kaki.','Hold 20–30 seconds, switch.']],
+  cau:['Jangan melantun.','Do not bounce.'], avoid:[], yt:'regangan hamstring duduk kerusi'}
+];
+const EXM = Object.fromEntries(EX.map(e=>[e.id,e]));
+const OTHER = {aero_other:['Aktiviti aerobik lain','Other aerobic activity'], res_other:['Senaman kekuatan lain','Other strength exercise'], res_routine:['Sesi kekuatan','Strength session'], bal_routine:['Imbangan & regangan','Balance & stretching'], bal_other:['Imbangan/regangan lain','Other balance/stretch']};
+const actName = id => EXM[id] ? L(...EXM[id].nm) : OTHER[id] ? L(...OTHER[id]) : id;
+const CATN = {aero:['Aerobik','Aerobic'], res:['Kekuatan','Strength'], bal:['Imbangan & regangan','Balance & stretch']};
+
+let FIGN = 0;
+function figSVG(e, anim=true){
+  const id = 'f'+(FIGN++), bg = BG[e.bg || e.cat];
+  const pts = (p,ks) => ks.map(k=>p[k].join(',')).join(' ');
+  const spl = 'dur="2.6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"';
+  const poly = (ks, col, w) => { const A = pts(e.a,ks), B = pts(e.b,ks);
+    return `<polyline points="${A}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${anim?`<animate attributeName="points" values="${A};${B};${A}" ${spl}/>`:''}</polyline>`; };
+  const mv = (k, inner) => anim ? `<g>${inner}<animateTransform attributeName="transform" type="translate" values="0 0;${e.b[k][0]-e.a[k][0]} ${e.b[k][1]-e.a[k][1]};0 0" ${spl}/></g>` : inner;
+  const [hx,hy] = e.a.h;
+  const head = mv('h', `<circle cx="${hx}" cy="${hy}" r="9" fill="#6B4226"/><path d="M${hx-9} ${hy-2} q9 -13 18 0z" fill="#2E2A1F"/>`);
+  return `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect x="-200" y="-60" width="520" height="280" fill="url(#${id})"/>${e.noGround?'':bg[2]}${e.prop||''}
+   ${poly(['n','le','lh'],'#C48D63',6)}${poly(['hp','lk','lf'],'#6B7DA6',8)}${poly(['n','hp'],'#3FA34D',12)}${poly(['hp','rk','rf'],'#4A5D86',8)}${poly(['n','re','rh'],'#D9A57B',6)}${head}</svg>`;
+}
+const userFlags = () => { const A = assess(S.profile).f; return Object.keys(A).filter(k=>A[k]); };
+const suitable = e => !e.avoid.some(f => userFlags().includes(f));
+function menuFor(){
+  const fl = userFlags(), P = params();
+  let aero = fl.includes('ulcer') ? ['seatmarch','cycle'] : fl.includes('neuro') ? ['cycle','seatmarch','walk','water'] : (fl.includes('obese') || fl.includes('joint')) ? ['walk','cycle','water','seatmarch'] : ['walk','cycle','water'];
+  if (P.pending) aero = fl.includes('ulcer') ? ['seatmarch'] : ['walk','seatmarch'];
+  const res = ['sitstand','wallpush','kneeext','curl','bridge','calf'].filter(id=>suitable(EXM[id]));
+  const bal = (P.balance ? ['onelegs','tandem'] : []).concat(['calfstr','hamstr']);
+  return {aero, res, bal};
+}
+
+/* ---------- PEMANDANGAN SAWAH ---------- */
+function sceneSVG(){
+  return `<svg class="bgsv" viewBox="0 0 390 190" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ED9F2"/><stop offset="1" stop-color="#FFF3C9"/></linearGradient></defs>
+   <rect width="390" height="190" fill="url(#sk)"/><circle cx="262" cy="66" r="24" fill="#FFC94D"/><circle cx="262" cy="66" r="36" fill="#FFC94D" opacity=".25"/>
+   <path d="M60 44q10-8 22-2q8-8 18 0q10 0 10 8h-56q0-6 6-6z" fill="#fff" opacity=".85"/>
+   <path d="M170 160 L250 92 L272 106 L305 82 L390 150 L390 190 L170 190z" fill="#8DB5A0"/><path d="M250 92 L262 102 L272 106 L256 108z" fill="#A9CDB9"/>
+   <path d="M0 158 Q 100 136 200 154 T 390 146 L390 190 L0 190z" fill="#B7D96B"/><path d="M0 174 Q 120 158 230 172 T 390 166 L390 190 L0 190z" fill="#8CC04F"/>
+   <g stroke="#6FA23A" stroke-width="2" opacity=".55">${Array.from({length:18},(_,i)=>`<path d="M${10+i*22} 188 l3-10"/>`).join('')}</g></svg>`;
+}
+
+/* =====================================================================
+   STORAN FOTO (IndexedDB)
+   ===================================================================== */
+const DB = {
+  db:null,
+  open(){ return this.db ? Promise.resolve() : new Promise((res,rej)=>{ const r=indexedDB.open('mygerak',1); r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'}); r.onsuccess=()=>{this.db=r.result;res();}; r.onerror=()=>rej(r.error); }); },
+  async tx(mode, fn){ await this.open(); return new Promise((res,rej)=>{ const t=this.db.transaction('photos',mode), s=t.objectStore('photos'); const q=fn(s); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); }); },
+  all(){ return this.tx('readonly', s=>s.getAll()); }, put(o){ return this.tx('readwrite', s=>s.put(o)); },
+  del(id){ return this.tx('readwrite', s=>s.delete(id)); }, clear(){ return this.tx('readwrite', s=>s.clear()); }
+};
+function compress(file){ return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>{ const im=new Image(); im.onload=()=>{ const k=Math.min(1, 1000/Math.max(im.width,im.height)); const c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',0.8)); }; im.onerror=rej; im.src=fr.result; }; fr.onerror=rej; fr.readAsDataURL(file); }); }
+
+/* =====================================================================
+   CARTA SVG
+   ===================================================================== */
+function niceStep(v){ const m = Math.pow(10, Math.floor(Math.log10(v))); for (const k of [1,1.5,2,2.5,3,4,5,6,8,10]) if (k*m >= v) return k*m; return 10*m; }
+function niceMax(v){ if (v<=0) return 10; const m = Math.pow(10, Math.floor(Math.log10(v))); for (const k of [1,1.5,2,2.5,3,4,5,6,8,10]) if (k*m >= v) return k*m; return 10*m; }
+function svgChart(o){
+  const W=330, H=o.h||180, pl=34, pr=8, pt=14, pb=22, iw=W-pl-pr, ih=H-pt-pb, n=o.labels.length;
+  const vals = [].concat(...o.series.map(s=>s.data.filter(v=>v!=null)));
+  let mn = o.min ?? 0, mx = niceStep(Math.max(1, ...vals) * 1.05 / 4) * 4;
+  if (o.autoMin && vals.length){ const lo=Math.min(...vals), hi=Math.max(...vals), pad=Math.max(1,(hi-lo)*0.3); mn=Math.floor(lo-pad); mx=Math.ceil(hi+pad); }
+  const Y = v => pt + ih - (v-mn)/(mx-mn)*ih, X = i => pl + (i+0.5)*iw/n, bw = Math.min(16, iw/n*0.62);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" font-family="Montserrat,sans-serif">`;
+  if (o.future != null && o.future < n) s += `<rect x="${pl + o.future*iw/n}" y="${pt}" width="${iw - o.future*iw/n}" height="${ih}" fill="#FFF7DD" rx="6"/>`;
+  for (let k=0;k<=4;k++){ const v = mn+(mx-mn)*k/4, y=Y(v); s += `<path d="M${pl} ${y}H${W-pr}" stroke="#F1EAD2"/><text x="${pl-5}" y="${y+3.5}" font-size="10" font-weight="600" fill="#A39878" text-anchor="end">${o.fmt?o.fmt(v):Math.round(v)}</text>`; }
+  const every = Math.ceil(n/7);
+  o.labels.forEach((l,i)=>{ if (i%every===0 || i===n-1 && (n-1)%every>every/2) s += `<text x="${X(i)}" y="${H-6}" font-size="10" font-weight="600" fill="#A39878" text-anchor="middle">${l}</text>`; });
+  for (const se of o.series){
+    if (se.type==='bar') se.data.forEach((v,i)=>{ if(v==null) return; const y=Y(Math.max(v,mn)), h=Math.max(2,Y(mn)-y); s += `<rect x="${X(i)-bw/2}" y="${Y(mn)-h}" width="${bw}" height="${h}" rx="4" fill="${se.colorFn?se.colorFn(v,i):se.color}" ${se.opFn&&se.opFn(i)?'opacity=".45"':''}/>`; });
+    else { let d='', st=false; se.data.forEach((v,i)=>{ if(v==null){ st=false; return; } d += (st?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)+' '; st=true; });
+      s += `<path d="${d}" fill="none" stroke="${se.color}" stroke-width="${se.w||2.5}" ${se.dash?`stroke-dasharray="${se.dash}"`:''} stroke-linecap="round" stroke-linejoin="round"/>`;
+      if (se.dots) se.data.forEach((v,i)=>{ if(v!=null) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${se.color}"/>`; }); }
+  }
+  if (o.mark){ const {i,v,label,label2} = o.mark, x=X(i), y=Y(v), tx=Math.min(Math.max(x, pl+40), W-pr-40);
+    s += `<circle cx="${x}" cy="${Y(o.mark.t)}" r="5" fill="#4D7CFE" stroke="#fff" stroke-width="2"/><rect x="${tx-40}" y="${Math.max(0,y-30)}" width="80" height="20" rx="8" fill="#2E2A1F"/><text x="${tx}" y="${Math.max(0,y-30)+14}" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">${label}</text>`; }
+  return s + '</svg>';
+}
+
+/* =====================================================================
+   NAVIGASI & RANGKA
+   ===================================================================== */
+const ICON = {
+  home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  plan:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+  prog:'<path d="M5 20V11M12 20V4M19 20v-6"/>',
+  guide:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/>',
+  set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'
+};
+const ic = (k, w=2.4) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+const PLAY = '<svg viewBox="0 0 22 24"><path d="M5 2.5l15 9.5-15 9.5z" fill="#FFC94D" stroke="#FFC94D" stroke-width="2" stroke-linejoin="round"/></svg>';
+function tabs(){
+  const nav = $('#tabs'); nav.style.display = S.profile ? 'flex' : 'none';
+  const b = (k,t) => `<button class="${TAB===k?'on':''}" onclick="go('${k}')" aria-label="${t}">${ic(k)}${t}</button>`;
+  nav.querySelector('.in').innerHTML = b('home',L('Utama','Home')) + b('plan',L('Pelan','Plan')) + `<button class="go" onclick="startMenu()" aria-label="${L('Mula','Start')}">${PLAY}</button>` + b('prog',L('Kemajuan','Progress')) + b('guide',L('Panduan','Guide'));
+}
+function go(t){ TAB=t; render(); window.scrollTo(0,0); }
+function toggleLang(){ S.lang = S.lang==='en'?'bm':'en'; document.documentElement.lang = S.lang==='en'?'en':'ms'; save(); render(); }
+const topBtns = () => `<button class="chip" onclick="toggleLang()">${S.lang==='en'?'BM':'EN'}</button><button class="chip" onclick="go('set')" aria-label="${L('Tetapan','Settings')}">${ic('set',2.2)}</button>`;
+function phead(title, sub){ return `<div class="phead"><div>${sub?`<div class="sub">${sub}</div>`:''}<h1>${title}</h1></div><div style="display:flex;gap:8px">${topBtns()}</div></div>`; }
+function render(){
+  if (!S.profile){ renderWizard(); tabs(); return; }
+  const V = {home:vHome, plan:vPlan, prog:vProg, guide:vGuide, set:vSet}[TAB] || vHome;
+  $('#app').innerHTML = V();
+  tabs(); if (TAB==='prog'){ drawJourney(); loadPhotos(); }
+}
+
+/* =====================================================================
+   WIZARD PROFIL
+   ===================================================================== */
+let WZ = { step:0, p:{} };
+function renderWizard(){
+  const p = WZ.p, s = WZ.step, N = 5;
+  const dots = `<div class="wz">${Array.from({length:N},(_,i)=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>`;
+  const ck = (k,bm,en,g) => `<label class="chk"><input type="checkbox" class="wz-${g||'x'}" ${p[k]?'checked':''} onchange="wzTick('${k}',this,'${g||''}')"><div>${L(bm,en)}</div></label>`;
+  const none = (k,bm,en,g) => `<label class="chk none"><input type="checkbox" id="wz-${k}" ${p[k]?'checked':''} onchange="wzNone('${k}',this,'${g}')"><div><b>${L(bm,en)}</b></div></label>`;
+  const nav = (next, nextTxt) => `<div style="display:flex;gap:10px;margin-top:18px">${S._bak && s===1?`<button class="btn soft" onclick="wzCancel()">${L('Batal','Cancel')}</button>`:`<button class="btn soft" onclick="wzBack()">${L('Kembali','Back')}</button>`}<button class="btn" style="flex:1" onclick="${next}">${nextTxt||L('Seterusnya','Next')}</button></div>`;
+  let h = '';
+  if (s===0){
+    h = `<div class="card ctr"><div style="height:150px;width:130px;margin:0 auto;border-radius:24px;overflow:hidden">${figSVG(EXM.walk)}</div>
+      <h2 style="justify-content:center;font-size:22px;margin-top:12px">${L('Selamat datang ke JomGerak','Welcome to JomGerak')}</h2>
+      <p class="mut">${L('App ini membina pelan aktiviti fizikal khusus untuk anda: apa yang perlu dibuat, cara bermula, bila dan berapa banyak ditambah, serta sasaran 3 dan 6 bulan.','This app builds a physical activity plan for you: what to do, how to start, when and how much to increase, and your 3- and 6-month targets.')}</p>
+      <div class="opt" style="margin:14px 0"><button class="${S.lang==='bm'?'on':''}" onclick="S.lang='bm';save();renderWizard()">Bahasa Melayu</button><button class="${S.lang==='en'?'on':''}" onclick="S.lang='en';save();renderWizard()">English</button></div>
+      <div class="act info" style="text-align:left"><p>${L('<b>Penting:</b> App ini alat bantu dan tidak menggantikan nasihat doktor. Semua data disimpan dalam telefon anda sahaja.','<b>Important:</b> This app is a support tool and does not replace medical advice. All data stays on your phone only.')}</p></div>
+      ${installCard(true)}
+      <button class="btn blk" onclick="wzNext()">${L('Mula','Start')}</button></div>`;
+  } else if (s===1){
+    h = `<div class="card">${dots}<h2>${L('Maklumat asas','Basic information')}</h2>
+      <label class="f">${L('Nama panggilan','What should we call you?')}</label><input type="text" id="w_name" value="${esc(p.name)}" placeholder="${L('cth. Fadhil','e.g. Fadhil')}">
+      <div class="grid2"><div><label class="f">${L('Umur (tahun)','Age (years)')}</label><input type="number" id="w_age" inputmode="numeric" value="${p.age??''}"></div>
+      <div><label class="f">${L('Jantina','Sex')}</label><select id="w_sex"><option value="L" ${p.sex==='L'?'selected':''}>${L('Lelaki','Male')}</option><option value="P" ${p.sex==='P'?'selected':''}>${L('Perempuan','Female')}</option></select></div>
+      <div><label class="f">${L('Tinggi (cm)','Height (cm)')}</label><input type="number" id="w_h" inputmode="decimal" value="${p.height??''}"></div>
+      <div><label class="f">${L('Berat (kg)','Weight (kg)')}</label><input type="number" id="w_w" inputmode="decimal" value="${p.weight??''}"></div>
+      <div><label class="f">${L('Pinggang (cm)','Waist (cm)')}</label><input type="number" id="w_waist" inputmode="decimal" value="${p.waist??''}" placeholder="${L('pilihan','optional')}"></div>
+      <div><label class="f">HbA1c (%)</label><input type="number" id="w_a1c" step="0.1" inputmode="decimal" value="${p.hba1c??''}" placeholder="${L('pilihan','optional')}"></div></div>
+      ${nav('wzNext()')}</div>`;
+  } else if (s===2){
+    const mins = [[0,L('Hampir tiada','Almost none')],[30,'~30'],[60,'~60'],[100,'~100'],[150,'150+']];
+    h = `<div class="card">${dots}<h2>${L('Tahap aktiviti sekarang','Current activity level')}</h2>
+      <p class="mut">${L('Berapa minit seminggu anda buat aktiviti yang membuatkan nafas sedikit laju (jalan pantas, berbasikal, berkebun berat)?','How many minutes a week do you do activity that makes you breathe a little faster (brisk walking, cycling, heavy gardening)?')}</p>
+      <div class="opt">${mins.map(([v,t])=>`<button class="${p.curMin!==undefined&&+p.curMin===v?'on':''}" onclick="WZ.p.curMin=${v};renderWizard()">${t}</button>`).join('')}</div>
+      <label class="f">${L('Atau masukkan minit seminggu','Or enter minutes per week')}</label><input type="number" id="w_min" inputmode="numeric" value="${p.curMin??''}">
+      <label class="f">${L('Purata langkah sehari','Average daily steps')}</label><input type="number" id="w_steps" inputmode="numeric" value="${p.curSteps??''}" placeholder="${L('pilihan, cth. 3000','optional, e.g. 3000')}">
+      <p class="mut">${L('Tip: lihat app Kesihatan / Google Fit / Samsung Health dalam telefon anda.','Tip: check the Health / Google Fit / Samsung Health app on your phone.')}</p>
+      ${nav('wzNext()')}</div>`;
+  } else if (s===3){
+    h = `<div class="card">${dots}<h2>${L('Ubat & keadaan kesihatan','Medicines & conditions')}</h2><p class="mut">${L('Tandakan yang berkaitan.','Tick all that apply.')}</p>
+      ${none('noCond','Tiada sebarang penyakit / ubat di bawah','None of the conditions / medicines below','c')}
+      ${ck('insulin','Menggunakan insulin','Using insulin','c')}${ck('su','Mengambil gliclazide / sulfonylurea','Taking gliclazide / sulfonylurea','c')}
+      ${ck('cvd','Penyakit jantung / pernah strok','Heart disease / previous stroke','c')}${ck('hf','Kegagalan jantung','Heart failure','c')}
+      ${ck('ckd','Penyakit buah pinggang','Kidney disease','c')}${ck('retino','Retinopati diabetes (masalah mata)','Diabetic retinopathy (eye problem)','c')}
+      ${ck('neuro','Kebas / kurang rasa di kaki','Numbness / loss of feeling in feet','c')}${ck('ulcer','Luka / ulser di kaki sekarang','Current foot wound / ulcer','c')}
+      ${ck('joint','Sakit lutut / sendi','Knee / joint pain','c')}${ck('fall','Pernah jatuh / kurang imbangan','Previous falls / poor balance','c')}
+      ${ck('bpHigh','Tekanan darah tinggi belum terkawal','Uncontrolled high blood pressure','c')}
+      ${nav('wzNext()')}</div>`;
+  } else if (s===4){
+    h = `<div class="card">${dots}<h2>${L('Semakan keselamatan','Safety check')}</h2><p class="mut">${L('Adakah mana-mana berikut berlaku kepada anda?','Do any of these apply to you?')}</p>
+      ${none('noRf','Tidak berkenaan / tidak pernah berlaku','Not applicable / never happened','r')}
+      ${ck('rfChest','Sakit / sesak dada ketika aktiviti fizikal','Chest pain / tightness during physical activity','r')}
+      ${ck('rfFaint','Pernah pitam atau pening teruk','Have fainted or had severe dizziness','r')}
+      ${ck('rfBP','Bacaan tekanan darah terkini ≥180/110','Latest BP reading ≥180/110','r')}
+      ${ck('rfEye','Pendarahan mata / laser mata dalam 3 bulan lepas','Eye bleeding / eye laser in the last 3 months','r')}
+      ${ck('rfHeart','Serangan jantung, strok atau pembedahan jantung dalam 3 bulan lepas','Heart attack, stroke or heart surgery in the last 3 months','r')}
+      ${p.hf?ck('rfHFsym','Sesak nafas atau bengkak kaki semakin teruk','Breathlessness or leg swelling getting worse','r'):''}
+      <div class="tip"><span class="e">ℹ️</span><div>${L('Jika ada yang ditanda, pelan ringan sahaja diberi sehingga doktor/DE mengesahkan anda selamat.','If any are ticked, a light-only plan is given until a doctor/DE confirms it is safe.')}</div></div>
+      ${nav('wzFinish()', L('Jana pelan saya','Generate my plan'))}</div>`;
+  }
+  $('#app').innerHTML = `<div class="scene" style="height:calc(150px + env(safe-area-inset-top))">${sceneSVG()}<div class="txt"><div class="k">${greet()}</div><div class="n">JomGerak</div></div></div><main style="margin-top:-30px;position:relative">${h}</main>`;
+}
+function wzCollect(){
+  const v = id => { const e = $('#'+id); return e ? e.value : undefined; };
+  const p = WZ.p;
+  if (WZ.step===1){ p.name=(v('w_name')||'').trim(); p.age=+v('w_age'); p.sex=v('w_sex'); p.height=+v('w_h'); p.weight=+v('w_w'); p.waist=v('w_waist')?+v('w_waist'):null; p.hba1c=v('w_a1c')?+v('w_a1c'):null;
+    if (!p.name) return L('Sila masukkan nama panggilan.','Please enter your name.');
+    if (!p.age || p.age<18 || p.age>100) return L('Sila masukkan umur yang sah (18–100).','Please enter a valid age (18–100).');
+    if (!p.height || p.height<120 || p.height>220) return L('Sila masukkan tinggi dalam cm (120–220).','Please enter height in cm (120–220).');
+    if (!p.weight || p.weight<30 || p.weight>250) return L('Sila masukkan berat dalam kg (30–250).','Please enter weight in kg (30–250).'); }
+  if (WZ.step===2){ const m=v('w_min'); if (m!=='' && m!==undefined) p.curMin=+m; p.curMin ??= 0; const st=v('w_steps'); p.curSteps = st? +st : null; }
+  return null;
+}
+const WZG = {c:['insulin','su','cvd','hf','ckd','retino','neuro','ulcer','joint','fall','bpHigh'], r:['rfChest','rfFaint','rfBP','rfEye','rfHeart','rfHFsym']}, WZN = {c:'noCond', r:'noRf'};
+function wzTick(k, el, g){ WZ.p[k] = el.checked; if (g && el.checked){ WZ.p[WZN[g]] = false; const n = $('#wz-'+WZN[g]); if (n) n.checked = false; } }
+function wzNone(k, el, g){ WZ.p[k] = el.checked; if (el.checked){ WZG[g].forEach(x=>WZ.p[x]=false); document.querySelectorAll('input.wz-'+g).forEach(c=>c.checked=false); } }
+const wzAnswered = g => WZ.p[WZN[g]] || WZG[g].some(x=>WZ.p[x]);
+function wzNext(){ const e = wzCollect(); if (e) return toast(e);
+  if (WZ.step===3 && !wzAnswered('c')) return toast(L('Tandakan sekurang-kurangnya satu, atau pilih "Tiada"','Tick at least one, or choose "None"')); WZ.step++; renderWizard(); window.scrollTo(0,0); }
+function wzBack(){ wzCollect(); WZ.step--; renderWizard(); }
+function wzFinish(){
+  if (!wzAnswered('r')) return toast(L('Tandakan sekurang-kurangnya satu, atau pilih "Tidak berkenaan"','Tick at least one, or choose "Not applicable"'));
+  const p = WZ.p, editing = !!S._bak;
+  p.start = editing && !WZ.restart ? S._bak.start : today();
+  S.profile = p; delete S._bak;
+  if (!editing || WZ.restart){ p.w0 = p.weight; S.weights = S.weights.filter(w=>w.date!==today()); S.weights.push({date:today(), kg:p.weight, waist:p.waist}); }
+  save(); WZ = {step:0,p:{}}; TAB = 'home'; render();
+  toast(L('Pelan anda telah dijana','Your plan has been generated'));
+  if (!S.pin) staffSetup();
+}
+/* ---------- Langkah akhir pendaftaran: untuk staf klinik ---------- */
+function staffSetup(){
+  sheet(`<h2>🩺 ${L('Untuk staf klinik','For clinic staff')}</h2>
+   <p class="mut" style="margin-top:-4px">${L('Langkah akhir pendaftaran. Tetapkan PIN klinik supaya hanya staf boleh mengubah sasaran pesakit.','Final registration step. Set the clinic PIN so only staff can change the patient\'s targets.')}</p>
+   <label class="f">${L('Nama klinik','Clinic name')}</label><input type="text" id="sf_kk" placeholder="${L('cth. KK Bandar Alor Setar','e.g. KK Bandar Alor Setar')}" value="${esc(S.clinicName||'')}">
+   <label class="f">${L('PIN klinik (4–6 digit)','Clinic PIN (4–6 digits)')}</label><input type="password" inputmode="numeric" id="pin1" placeholder="PIN">
+   <input type="password" inputmode="numeric" id="pin2" placeholder="${L('Ulang PIN','Repeat PIN')}" style="margin-top:8px">
+   <div class="tip"><span class="e">🔒</span><div>${L('Guna PIN yang sama untuk semua pesakit di klinik anda. Jangan kongsi dengan pesakit.','Use the same PIN for all patients at your clinic. Do not share it with patients.')}</div></div>
+   <button class="btn blk" onclick="staffSave()">${L('Simpan & semak sasaran','Save & review targets')}</button>
+   <button class="btn soft blk" style="margin-top:10px" onclick="closeSheet()">${L('Langkau — pesakit daftar sendiri','Skip — patient self-registering')}</button>`);
+}
+async function staffSave(){
+  const kk = $('#sf_kk').value.trim(), a = $('#pin1').value, b = $('#pin2').value;
+  if (!kk) return toast(L('Sila isi nama klinik','Please enter the clinic name'));
+  if (!/^\d{4,6}$/.test(a)) return toast(L('PIN mesti 4–6 digit','PIN must be 4–6 digits'));
+  if (a !== b) return toast(L('PIN tidak sama','PINs do not match'));
+  S.clinicName = kk; S.pin = await hash(a); save(); clinicForm();
+}
+function editProfile(restart){ WZ = {step:1, p:Object.assign({}, S.profile), restart:!!restart}; S._bak = S.profile; S.profile = null; render(); }
+function wzCancel(){ S.profile = S._bak; delete S._bak; WZ = {step:0,p:{}}; save(); render(); }
+
+/* =====================================================================
+   TINDAKAN PEMBETULAN
+   ===================================================================== */
+function actions(){
+  const {W, now, P} = weeks(), x = W[now], rx = rxFor(x.level), out = [];
+  const dow = (dnum(today()) - dnum(S.profile.start)) % 7 + 1, left = 7 - dow + 1;
+  const gap = rx.min - x.min;
+  if (gap > 0 && x.min < rx.min * dow/7 * 0.75){
+    const per = Math.max(10, Math.ceil(gap/left/5)*5);
+    out.push({k:'bad', h:L('Minit aerobik ketinggalan','Aerobic minutes behind'), p:L(`${x.min} daripada ${rx.min} minit minggu ini, tinggal ${left} hari. Cuba ${actName(menuFor().aero[0]).toLowerCase()} ${per} minit sehari.`,`${x.min} of ${rx.min} minutes this week, ${left} days left. Try ${per} minutes a day.`), b:L('Mula sekarang','Start now'), fn:'startMenu()'});
+  }
+  const st = Array.from({length:3},(_,i)=>S.steps[fromDnum(dnum(today())-1-i)]).filter(v=>v!=null);
+  if (st.length >= 2){ const avg = Math.round(st.reduce((a,b)=>a+b,0)/st.length);
+    if (avg < rx.steps*0.85) out.push({k:'bad', h:L('Langkah harian ketinggalan','Daily steps behind'), p:L(`Purata ${num(avg)} berbanding sasaran ${num(rx.steps)}. Cuba jalan 10 minit selepas makan tengah hari dan malam.`,`Average ${num(avg)} vs target ${num(rx.steps)}. Try a 10-minute walk after lunch and dinner.`), b:L('Masukkan langkah','Enter steps'), fn:'stepSheet()'}); }
+  if (P.resist && x.res < rx.res.freq && left <= 3)
+    out.push({k:'bad', h:L('Senaman kekuatan belum cukup','Strength sessions short'), p:L(`${x.res}/${rx.res.freq} sesi minggu ini. Buat satu sesi kekuatan hari ini atau esok.`,`${x.res}/${rx.res.freq} sessions this week. Do a strength session today or tomorrow.`), b:L('Buka sesi kekuatan','Open strength session'), fn:"routine('res')"});
+  const G = wGoal(), lw = [...S.weights].sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
+  if (G.t6 != null && lw && dnum(lw.date) - dnum(S.profile.start) >= 28 && lw.kg > G.exp(lw.date) + 1)
+    out.push({k:'bad', h:L('Berat belum ikut laluan sasaran','Weight is off the target path'), p:L(`Berat terkini ${lw.kg} kg, laluan sasaran ${G.exp(lw.date)} kg. Senaman sahaja jarang cukup — semak pemakanan (kurangkan nasi, minuman manis, gorengan) dan bincang dengan pegawai dietetik/DE.`,`Latest weight ${lw.kg} kg, target path ${G.exp(lw.date)} kg. Exercise alone is rarely enough — review your diet (less rice, sweet drinks, fried food) and talk to a dietitian/DE.`), b:L('Rekod berat','Log weight'), fn:'weightSheet()'});
+  if (!out.length && x.min >= rx.min) out.push({k:'good', h:L('Hebat! Sasaran minggu ini tercapai','Great! This week\'s target reached'), p:L('Teruskan rentak ini. Sasaran minggu depan akan dinaikkan sedikit.','Keep it up. Next week\'s target will rise a little.')});
+  return out;
+}
+const actCard = a => `<div class="act ${a.k}"><div class="h">${a.k==='bad'?'⚠️ ':'🎉 '}${a.h}</div><p>${a.p}</p>${a.b?`<button class="btn sm ${a.k==='bad'?'ter':''}" onclick="${a.fn}">${a.b}</button>`:''}</div>`;
+
+/* =====================================================================
+   UTAMA
+   ===================================================================== */
+function ringsSVG(vals){
+  const rs = [[64,'#3FA34D','#E3F3D7'],[45,'#E07A5F','#FDE3DA'],[26,'#F2B21B','#FFF1C7']];
+  return `<svg width="132" height="132" viewBox="0 0 150 150">${rs.map(([r,c,bg],i)=>{ const C=2*Math.PI*r, v=Math.max(0,Math.min(1,vals[i])); return `<circle cx="75" cy="75" r="${r}" stroke="${bg}" stroke-width="14" fill="none"/>${v>0?`<circle cx="75" cy="75" r="${r}" stroke="${c}" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="${C*v} ${C}" transform="rotate(-90 75 75)"/>`:''}`; }).join('')}</svg>`;
+}
+function missions(){
+  const {W, now, P} = weeks(), x = W[now], rx = rxFor(x.level), m = menuFor(), td = today();
+  const tAero = S.logs.filter(g=>g.date===td && AERO.includes(g.act)).reduce((a,g)=>a+(+g.min||0),0);
+  const tRes = S.logs.some(g=>g.date===td && RES.includes(g.act)), tBal = S.logs.some(g=>g.date===td && BAL.includes(g.act));
+  const out = [{id:m.aero[0], t:actName(m.aero[0]), s:tAero>=rx.perSess?L(`${tAero} minit ✓`,`${tAero} min ✓`):L(`${rx.perSess} minit · ${rx.int.t.toLowerCase()}`,`${rx.perSess} min · ${rx.int.t.toLowerCase()}`), done:tAero>=rx.perSess, fn:`sessionPick('${m.aero[0]}')`}];
+  if (P.resist && (tRes || x.res < rx.res.freq)) out.push({id:m.res[0], t:L('Sesi kekuatan','Strength session'), s:tRes?L('Selesai','Done'):`${rx.res.sets} set × ${rx.res.reps}`, done:tRes, fn:"routine('res')"});
+  out.push({id:m.bal[0], t:P.balance?L('Imbangan & regangan','Balance & stretch'):L('Regangan','Stretching'), s:tBal?L('Selesai','Done'):L('5–10 minit','5–10 min'), done:tBal, fn:"routine('bal')"});
+  return out;
+}
+function vHome(){
+  const {W, now, P} = weeks(), x = W[now], rx = rxFor(x.level), p = S.profile, prev = now>0 ? W[now-1] : null;
+  const ms = missions(), left = ms.filter(q=>!q.done).length, sk = streakDays(), acts = actions();
+  let h = `<div class="scene">${sceneSVG()}<div class="hbtns">${topBtns()}</div>
+    <div class="txt"><div class="k">${greet()},</div><div class="n">${L('Jom Gerak','Let\'s move')}, ${esc(p.name)}!</div></div>
+    ${sk?`<div class="streak chip" style="cursor:default">🔥 ${sk} ${L('hari','day'+(sk>1?'s':''))}</div>`:''}</div><main>`;
+  h += `<div class="card rings">${ringsSVG([x.min/rx.min, rx.res.freq? x.res/rx.res.freq : 0, (x.steps||0)/rx.steps])}
+    <div class="lg"><div class="wk">${L('MINGGU','WEEK')} ${now+1}${now<26?' / 26':''} · ${L('TAHAP','LEVEL')} ${x.level+1}</div>
+     <div class="r"><i style="background:#3FA34D"></i>${L('Aerobik','Aerobic')}<b>${x.min}/${rx.min} min</b></div>
+     <div class="r"><i style="background:#E07A5F"></i>${L('Kekuatan','Strength')}<b>${P.resist?`${x.res}/${rx.res.freq} ${L('sesi','sess.')}`:'—'}</b></div>
+     <div class="r"><i style="background:#F2B21B"></i>${L('Langkah','Steps')}<b>${x.steps?num(x.steps):'—'}${x.steps>=rx.steps?' ✓':''}</b></div></div></div>`;
+  if (SESS) h += `<div class="act good"><div class="h">⏱ ${L('Sesi sedang berjalan','Session in progress')}</div><p>${actName(SESS.act)}</p><button class="btn sm" onclick="sessUI()">${L('Buka sesi','Open session')}</button></div>`;
+  h += installCard(false);
+  if (new Date().getHours() >= 17 && S.steps[today()] == null) h += `<div class="act info"><div class="h">👣 ${L('Jangan lupa rekod langkah hari ini','Don\'t forget today\'s steps')}</div><p>${L('Salin jumlah langkah daripada app kesihatan atau jam pintar anda.','Copy the total from your health app or smartwatch.')}</p><button class="btn sm" onclick="stepSheet()">${L('Masukkan langkah','Enter steps')}</button></div>`;
+  if (P.pending) h += `<div class="act bad"><div class="h">⚠️ ${L('Pelan ringan sahaja','Light-only plan')}</div><p>${L('Sila jumpa doktor/DE untuk pengesahan sebelum meningkatkan aktiviti.','Please see your doctor/DE for clearance before increasing activity.')}</p></div>`;
+  if (P.c && P.c.note) h += `<div class="act info"><div class="h">🩺 ${L('Nota daripada klinik','Note from clinic')}${P.c.by?' · '+esc(P.c.by):''}</div><p>${esc(P.c.note)}</p></div>`;
+  if (prev && !S.seenWeek?.[now]){ const ok = prev.pct >= 0.8;
+    h += `<div class="act ${ok?'good':'info'}"><div class="h">${ok?'🎉 '+L('Minggu lepas tercapai!','Last week achieved!'):'💪 '+L('Minggu baharu, peluang baharu','New week, new chance')}</div><p>${ok?L(`Anda capai ${Math.round(prev.pct*100)}% sasaran. Sasaran minggu ini dinaikkan ke ${rx.min} minit.`,`You reached ${Math.round(prev.pct*100)}% of target. This week's target is now ${rx.min} minutes.`):L(`Minggu lepas ${Math.round(prev.pct*100)}% sasaran. Sasaran dikekalkan ${rx.min} minit — cuba capai sekurang-kurangnya 80%.`,`Last week ${Math.round(prev.pct*100)}% of target. Target stays at ${rx.min} minutes — aim for at least 80%.`)}</p></div>`; }
+  h += `<h3 class="sec">${L('Misi hari ini','Today\'s missions')} <small>${left?L(`${left} lagi`,`${left} left`):L('Semua selesai 🎉','All done 🎉')}</small></h3>
+   <div class="mis">${ms.map(q=>`<button class="mc" onclick="${q.fn}"><div class="ck ${q.done?'on':''}">${q.done?'✓':''}</div><div class="pic">${figSVG(EXM[q.id], false)}</div><div class="t">${q.t}</div><div class="s">${q.s}</div></button>`).join('')}</div>`;
+  if (acts.length && acts[0].k==='bad') h += actCard(acts[0]);
+  if (P.A.f.hypo) h += `<div class="tip"><span class="e">🍬</span><div>${L(`Anda guna ${p.insulin?'insulin':'gliclazide'} — bawa gula-gula & semak glukosa sebelum bersenam.`,`You use ${p.insulin?'insulin':'gliclazide'} — carry sweets & check glucose before exercise.`)}</div></div>`;
+  if (P.A.f.neuro || P.A.f.ulcer) h += `<div class="tip" style="background:var(--terl);color:#8A3A25"><span class="e">🦶</span><div>${L('Periksa kaki setiap hari. Pakai kasut dan stokin yang sesuai.','Check your feet daily. Wear suitable shoes and socks.')}</div></div>`;
+  h += `<div class="grid2" style="margin-top:12px"><button class="btn soft" onclick="stepSheet()">👣 ${L('Langkah hari ini','Today\'s steps')}</button><button class="btn soft" onclick="logSheet()">✍️ ${L('Rekod manual','Manual log')}</button></div>`;
+  h += `<p class="mut ctr" style="margin-top:16px">${L('Berhenti jika sakit dada, sesak nafas teruk atau pening. Kecemasan:','Stop if chest pain, severe breathlessness or dizziness. Emergency:')} <b>${CONFIG.emergency}</b></p></main>`;
+  return h;
+}
+
+/* ---------- KAD SASARAN BERAT ---------- */
+function wGoalBody(full){
+  const G = wGoal(), p = S.profile, bmi = w => (w/G.h2).toFixed(1);
+  if (G.mode === 'under') return `<p style="margin:0">${L(`BMI anda ${G.bmi0.toFixed(1)} (kurang berat). Tiada sasaran penurunan berat — bincang dengan doktor/pegawai dietetik.`,`Your BMI is ${G.bmi0.toFixed(1)} (underweight). No weight-loss target — discuss with your doctor/dietitian.`)}</p>`;
+  if (G.mode === 'keep') return `<p style="margin:0">${L(`BMI anda ${G.bmi0.toFixed(1)} — dalam julat sihat. Sasaran: <b>kekalkan berat sekitar ${G.w0} kg</b>.`,`Your BMI is ${G.bmi0.toFixed(1)} — healthy range. Target: <b>keep your weight around ${G.w0} kg</b>.`)}</p>`;
+  const pct = G.need > 0 ? Math.max(0, Math.min(100, Math.round(G.lost/G.need*100))) : 0;
+  let h = `<div class="grid3"><div class="stat"><span>${L('Mula','Start')}</span><b>${G.w0}</b><span>kg · BMI ${bmi(G.w0)}</span></div>
+    <div class="stat"><span>⭐ ${L('3 bulan','3 months')}</span><b>${G.t3}</b><span>kg · BMI ${bmi(G.t3)}</span></div>
+    <div class="stat" style="background:var(--terl)"><span>🏆 ${L('6 bulan','6 months')}</span><b>${G.t6}</b><span>kg · BMI ${bmi(G.t6)}</span></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin:12px 0 6px"><span>${L('Turun','Lost')} ${G.lost>0?G.lost:0} / ${G.need} kg</span><span>${pct}%</span></div><div class="pbar"><i style="width:${pct}%"></i></div>`;
+  if (full) h += `<p class="mut" style="margin:10px 0 0;text-align:justify">${G.basis==='clinic' ? L('Sasaran ditetapkan oleh klinik.','Target set by the clinic.')
+     : L(`Sasaran dipilih antara berat pada BMI 22.9 (<b>${G.ideal} kg</b>) dan penurunan 10% (<b>${G.loss10} kg</b>) — yang lebih realistik dalam 6 bulan, iaitu ${G.basis==='ideal'?'BMI 22.9':'penurunan 10%'}.`,`Target chosen between the weight at BMI 22.9 (<b>${G.ideal} kg</b>) and a 10% loss (<b>${G.loss10} kg</b>) — the more realistic one for 6 months, i.e. ${G.basis==='ideal'?'BMI 22.9':'a 10% loss'}.`)}
+     ${p.waist?' '+L(`Lilit pinggang: sasaran bawah ${G.waistT} cm.`,`Waist: target below ${G.waistT} cm.`):''}</p>`;
+  return h;
+}
+
+/* =====================================================================
+   PELAN
+   ===================================================================== */
+function vPlan(){
+  const {W, now, P} = weeks(), lv = W[now].level, rx = rxFor(lv), p = S.profile, A = P.A, menu = menuFor();
+  const wkStart = dnum(S.profile.start) + now*7, active = new Set(S.logs.map(g=>g.date));
+  const days = Array.from({length:7},(_,i)=>{ const ds=fromDnum(wkStart+i), d=new Date(ds+'T00:00'); const hasA=S.logs.some(g=>g.date===ds&&AERO.includes(g.act)), hasR=S.logs.some(g=>g.date===ds&&RES.includes(g.act));
+    return `<div class="d ${ds===today()?'on':''}">${DAY[S.lang][d.getDay()]}<b>${d.getDate()}</b><i style="${hasA?'background:#3FA34D':hasR?'background:#E07A5F':active.has(ds)?'background:#F2B21B':''}"></i></div>`; }).join('');
+  const exLink = id => `<button class="pill ${EXM[id]?.cat==='res'?'r':EXM[id]?.cat==='bal'?'w':''}" style="border:0;cursor:pointer" onclick="exSheet('${id}')">${actName(id)}</button>`;
+  let h = phead(L(`Minggu ${now+1} / 26`,`Week ${now+1} / 26`), L('Pelan saya','My plan')) + `<main><div class="days">${days}</div>`;
+  h += `<div class="card"><h2>${L('Profil','Profile')}<small>${L('Tahap','Level')} ${lv+1}</small></h2><div>${A.cats.map(c=>`<span class="pill ${c.c}">${c.t}</span>`).join('')}</div>
+    <div class="grid3" style="margin-top:10px"><div class="stat"><b>${p.age}</b><span>${L('umur','age')}</span></div><div class="stat"><b>${A.bmi.toFixed(1)}</b><span>BMI</span></div><div class="stat"><b>${P.base}</b><span>${L('min/mgu asal','baseline min/wk')}</span></div></div>
+    ${P.pending?`<div class="act bad"><div class="h">${L('Perlu pengesahan klinik','Clinic clearance needed')}</div><p>${A.red.join(' · ')}</p></div>`:''}
+    ${P.c && P.c.by ? `<p class="mut">${L('Disemak oleh','Reviewed by')} ${esc(P.c.by)} (${fdate(P.c.date)})</p>`:''}</div>`;
+  const sec = (col, icon, title, body) => `<div class="card" style="border-left:6px solid ${col}"><h2>${icon} ${title}</h2>${body}</div>`;
+  h += sec('#3FA34D','❤️',L('Aerobik','Aerobic'), `<table class="t fitt"><tr><td>${L('Kekerapan','Frequency')}</td><td class="r">${rx.days} ${L('hari/minggu','days/week')}</td></tr>
+    <tr><td>${L('Intensiti','Intensity')}</td><td class="r">${rx.int.t}<br><span class="mut">${rx.int.talk}</span></td></tr>
+    <tr><td>${L('Masa','Time')}</td><td class="r"><b>${rx.perSess} ${L('minit/sesi','min/session')}</b><br><span class="mut">${rx.min} ${L('minit/minggu','min/week')}</span></td></tr></table>
+    <div style="margin-top:8px">${menu.aero.map(exLink).join('')}</div><p class="mut">${L('Boleh dipecahkan kepada sesi 10 minit.','Can be split into 10-minute bouts.')}</p>`);
+  h += sec('#E07A5F','💪',L('Kekuatan','Strength'), P.resist ? `<p style="margin:0 0 8px;font-weight:700">${rx.res.freq} ${L('kali seminggu (hari tidak berturut)','times a week (non-consecutive days)')} · ${rx.res.sets} set × ${rx.res.reps} ${L('ulangan','reps')}</p>${menu.res.map(exLink).join('')}
+    ${A.f.retino?`<p class="mut">${L('Retinopati: beban ringan sahaja, jangan tahan nafas, elak kepala ke bawah.','Retinopathy: light load only, no breath-holding, avoid head-down positions.')}</p>`:''}` : `<p class="mut">${L('Ditangguhkan sehingga pengesahan klinik.','On hold until clinic clearance.')}</p>`);
+  h += sec('#F2B21B','🧘',L('Imbangan & regangan','Balance & stretch'), `<p style="margin:0 0 8px;font-weight:700">${P.balance?L('Imbangan 2–3 kali seminggu. ','Balance 2–3× a week. '):''}${L('Regangan selepas setiap sesi.','Stretch after every session.')}</p>${menu.bal.map(exLink).join('')}`);
+  h += sec('#4D7CFE','👣',L('Langkah harian','Daily steps'), `<p style="margin:0;font-size:15px">${L('Sasaran','Target')} <b style="font-size:22px">${num(rx.steps)}</b> ${L('langkah sehari','steps/day')}</p>`);
+  h += sec('#E07A5F','⚖️',L('Sasaran berat badan','Weight target'), wGoalBody(true));
+  h += `<div class="card"><h2>${L('Bila & berapa ditambah?','When & how much to increase?')}</h2>
+    ${P.pending?`<div class="act bad"><p>${L('Sasaran dikekalkan pada tahap ringan. Selepas doktor/DE mengesahkan anda selamat (Mod Klinik), pelan akan meningkat secara automatik.','The target stays light. Once a doctor/DE clears you (Clinic Mode), the plan progresses automatically.')}</p></div>`:
+    `<ul style="padding-left:20px;margin:0;font-size:15px">
+     <li>${L(`Capai <b>≥80%</b> sasaran aerobik → minggu depan naik <b>${P.inc} minit</b>.`,`Reach <b>≥80%</b> of the aerobic target → next week rises by <b>${P.inc} minutes</b>.`)}</li>
+     <li>${L('Tidak tercapai → sasaran dikekalkan.','Not reached → target stays the same.')}</li>
+     <li>${L('Langkah naik 500 setiap 2 minggu.','Steps rise by 500 every 2 weeks.')}</li>
+     <li>${L('Kekuatan: 1 set → 2 set (minggu 5)','Strength: 1 set → 2 sets (week 5)')}${A.slow?'':L(' → 3 set (minggu 9)',' → 3 sets (week 9)')}.</li>
+     <li>${L('Jangan naikkan jika ada sakit, pening atau hipoglisemia.','Do not increase if you had pain, dizziness or hypoglycaemia.')}</li></ul>
+    <div class="grid2" style="margin-top:12px"><div class="stat"><span>⭐ ${L('3 bulan','3 months')}</span><b>${P.goal3}</b><span>${L('min/mgu','min/wk')} · ${num(P.sGoal3)} ${L('langkah','steps')}</span></div>
+    <div class="stat"><span>🏆 ${L('6 bulan','6 months')}</span><b>${P.goal6}</b><span>${L('min/mgu','min/wk')} · ${num(P.sGoal6)} ${L('langkah','steps')}</span></div></div>`}
+    <button class="btn soft blk" style="margin-top:14px" onclick="printRx()">🖨️ ${L('Cetak slip preskripsi','Print prescription slip')}</button></div>`;
+  h += `<div class="card"><h2>${L('Jadual 26 minggu','26-week schedule')}</h2><p class="mut" style="margin-top:-4px">${L('Jika setiap minggu tercapai','If every week is achieved')}</p>
+    <table class="t"><tr><th>${L('Minggu','Week')}</th><th>${L('Aerobik','Aerobic')}</th><th>${L('Langkah','Steps')}</th><th>${L('Kekuatan','Strength')}</th></tr>
+    ${Array.from({length:26},(_,i)=>{ const r=rxFor(i); return `<tr class="${i===lv?'cur':''}"><td>${i+1}${i===11?' ⭐':i===25?' 🏆':''}</td><td>${r.min}</td><td>${num(r.steps)}</td><td>${r.res.freq?r.res.freq+'×'+r.res.sets:'—'}</td></tr>`; }).join('')}</table></div></main>`;
+  return h;
+}
+function printRx(){
+  const {W, now, P} = weeks(), rx = rxFor(W[now].level), p = S.profile, menu = menuFor();
+  $('#print').innerHTML = `<h1>${L('Slip Preskripsi Aktiviti Fizikal','Physical Activity Prescription Slip')}</h1>
+   <div>${S.clinicName?esc(S.clinicName)+' · ':''}${L('Unit NCD, Jabatan Kesihatan Negeri Kedah','NCD Unit, Kedah State Health Department')} · ${fdate(today())}</div>
+   <table><tr><td>${L('Nama','Name')}: <b>${esc(p.name)}</b></td><td>${L('Umur','Age')}: ${p.age}</td><td>BMI: ${P.A.bmi.toFixed(1)}</td></tr></table>
+   <table><tr><th></th><th class="n">${L('Kekerapan','Frequency')}</th><th class="n">${L('Intensiti','Intensity')}</th><th class="n">${L('Masa','Time')}</th><th>${L('Jenis','Type')}</th></tr>
+   <tr><td>${L('Aerobik','Aerobic')}</td><td class="n">${rx.days}/${L('minggu','week')}</td><td class="n">${rx.int.t} (RPE ${rx.int.rpe})</td><td class="n">${rx.perSess} ${L('min/sesi','min/session')}</td><td>${menu.aero.map(actName).join(', ')}</td></tr>
+   <tr><td>${L('Kekuatan','Strength')}</td><td class="n">${rx.res.freq||'—'}/${L('minggu','week')}</td><td class="n">${rx.res.sets||'—'} set × ${rx.res.reps}</td><td class="n">—</td><td>${P.resist?menu.res.map(actName).join(', '):L('Ditangguhkan','On hold')}</td></tr>
+   <tr><td>${L('Imbangan/regangan','Balance/stretch')}</td><td class="n">${P.balance?'2–3':L('selepas sesi','after sessions')}</td><td class="n">—</td><td class="n">—</td><td>${menu.bal.map(actName).join(', ')}</td></tr>
+   <tr><td>${L('Langkah','Steps')}</td><td class="n">${L('setiap hari','daily')}</td><td class="n">—</td><td class="n">${num(rx.steps)}</td><td></td></tr></table>
+   <p>${L(`Peningkatan: jika ≥80% sasaran dicapai, tambah ${P.inc} min/minggu. Sasaran 3 bulan: ${P.goal3} min/minggu & ${num(P.sGoal3)} langkah/hari. Sasaran 6 bulan: ${P.goal6} min/minggu & ${num(P.sGoal6)} langkah/hari.`,`Progression: if ≥80% achieved, add ${P.inc} min/week. 3-month target: ${P.goal3} min/week & ${num(P.sGoal3)} steps/day. 6-month target: ${P.goal6} min/week & ${num(P.sGoal6)} steps/day.`)}</p>
+   ${(()=>{ const G = wGoal(); return G.t6!=null ? `<p>${L(`Sasaran berat: ${G.w0} kg → ${G.t3} kg (3 bulan) → ${G.t6} kg (6 bulan).`,`Weight target: ${G.w0} kg → ${G.t3} kg (3 months) → ${G.t6} kg (6 months).`)}</p>` : ''; })()}
+   ${P.pending?`<p><b>${L('Perlu pengesahan klinik sebelum meningkatkan aktiviti.','Clinic clearance required before increasing activity.')}</b></p>`:''}
+   <p>${L('Berhenti bersenam dan dapatkan bantuan jika sakit dada, sesak nafas teruk, pening atau tanda hipoglisemia. Kecemasan: ','Stop exercising and get help if chest pain, severe breathlessness, dizziness or signs of hypoglycaemia. Emergency: ')}${CONFIG.emergency}.</p>
+   <p style="margin-top:20mm">${L('Disemak oleh','Reviewed by')}: ${P.c&&P.c.by?esc(P.c.by):'______________________'} &nbsp;&nbsp; ${L('Cop klinik','Clinic stamp')}: ______________</p>`;
+  window.print();
+}
+
+/* =====================================================================
+   KEMAJUAN
+   ===================================================================== */
+function vProg(){
+  const {W, now, P} = weeks(), x = W[now];
+  const range = RANGE==='4w' ? [Math.max(0,now-3), Math.max(now,3)] : RANGE==='3m' ? (now<=12 ? [0,12] : [now-12,now]) : (now<=25 ? [0,25] : [now-25,now]);
+  const WW = W.slice(range[0], range[1]+1), done = W.slice(0, now), met = done.filter(w=>w.pct>=0.8).length;
+  const chartMin = svgChart({ labels: WW.map(w=>'M'+(w.w+1)), future: WW.findIndex(w=>w.w>now) < 0 ? null : WW.findIndex(w=>w.w>now),
+    series: [ {type:'bar', data: WW.map(w=>w.w<=now?w.min:null), colorFn:(v,i)=> WW[i].pct>=0.8 ? '#3FA34D' : '#E07A5F', opFn:i=>WW[i].w===now},
+              {type:'line', data: WW.map(w=>w.w<=now?w.target:w.sched), color:'#4D7CFE', dash:'6 4', w:3} ],
+    mark: {i: now-range[0], v: Math.max(x.min, x.target), t: x.target, label: L(`kini ${x.min}`,`now ${x.min}`)} });
+  const t = dnum(today()), days = Array.from({length:28},(_,i)=>fromDnum(t-27+i));
+  const chartSteps = svgChart({ labels: days.map(fshort), h:160, series:[
+    {type:'bar', data: days.map(d=>S.steps[d]??null), colorFn:(v,i)=>{ const k=weekIdx(days[i]); return k>=0 && W[k] && v>=W[k].stepTarget ? '#F2B21B' : '#F7D98A'; }},
+    {type:'line', data: days.map(d=>{ const k=weekIdx(d); return k>=0 && W[k] ? W[k].stepTarget : null; }), color:'#4D7CFE', dash:'6 4', w:2.5}]});
+  const wt = [...S.weights].sort((a,b)=>a.date.localeCompare(b.date));
+  const acts = actions();
+  let streak=0; for (let i=done.length-1;i>=0;i--){ if(done[i].pct>=0.8) streak++; else break; }
+  let best=0,r=0; for (const w of done){ r = w.pct>=0.8 ? r+1 : 0; best=Math.max(best,r); }
+  const badges = [['🌱',L('Sesi pertama','First session'),S.logs.length>0,'#C6EBA5'],['🔥',L('3 sesi seminggu','3 sessions/week'),W.some(w=>w.sess>=3),'#FFB59E'],['🎯',L('150 minit seminggu','150 min/week'),W.some(w=>w.min>=150),'#B8CDF8'],
+    ['📈',L('4 minggu berturut','4 weeks in a row'),best>=4,'#FFE08A'],['👣',L('7,000 langkah','7,000 steps'),Object.values(S.steps).some(v=>v>=7000),'#BDE6D4'],['⭐',L('Sasaran 3 bulan','3-month target'),W.slice(0,now+1).some(w=>w.min>=P.goal3),'#FFD36E']];
+  let h = phead(L('Kemajuan saya','My progress')) + `<main>
+   <div class="seg" style="margin-top:8px">${[['4w',L('4 minggu','4 weeks')],['3m',L('3 bulan','3 months')],['6m',L('6 bulan','6 months')]].map(([k,t])=>`<button class="${RANGE===k?'on':''}" onclick="RANGE='${k}';render()">${t}</button>`).join('')}</div>
+   <div class="card"><h2>${L('Minit aerobik seminggu','Weekly aerobic minutes')}<small>${met}/${done.length} ${L('capai','met')}</small></h2>${chartMin}
+    <div class="legend"><span><i style="background:#3FA34D"></i>${L('Capai ≥80%','Met ≥80%')}</span><span><i style="background:#E07A5F"></i>${L('Belum capai','Not met')}</span><span><i style="background:#4D7CFE"></i>${L('Sasaran','Target')}</span><span><i style="background:#FFF1C7"></i>${L('Akan datang','Upcoming')}</span></div></div>
+   ${acts.map(actCard).join('')}
+   <div class="card"><h2>${L('Perjalanan 6 bulan','6-month journey')}<small>${L('Minggu','Week')} ${now+1}</small></h2>
+    <svg viewBox="0 0 330 110" class="chart" font-family="Montserrat,sans-serif" id="jsvg">
+     <path id="jbase" d="M16 88 C 70 88, 84 52, 146 54 S 236 28, 314 22" stroke="#EADFC0" stroke-width="15" fill="none" stroke-linecap="round"/>
+     <path id="jprog" d="M16 88 C 70 88, 84 52, 146 54 S 236 28, 314 22" stroke="#3FA34D" stroke-width="15" fill="none" stroke-linecap="round" stroke-dasharray="0 999"/>
+     <g id="jmarks"></g></svg>
+    <div class="grid2" style="margin-top:6px"><div class="stat"><span>⭐ ${L('3 bulan','3 months')}</span><b style="font-size:17px">${P.goal3} min · ${num(P.sGoal3)}</b><span>${L('minit/mgu · langkah','min/wk · steps')}</span>${wGoal().t3!=null?`<b style="font-size:17px;margin-top:4px">${wGoal().t3} kg</b>`:''}</div><div class="stat"><span>🏆 ${L('6 bulan','6 months')}</span><b style="font-size:17px">${P.goal6} min · ${num(P.sGoal6)}</b><span>${L('minit/mgu · langkah','min/wk · steps')}</span>${wGoal().t6!=null?`<b style="font-size:17px;margin-top:4px">${wGoal().t6} kg</b>`:''}</div></div></div>
+   <div class="card"><h2>${L('Langkah harian (28 hari)','Daily steps (28 days)')}<small onclick="stepSheet()" style="cursor:pointer">+ ${L('Tambah','Add')}</small></h2>${chartSteps}
+    <div class="legend"><span><i style="background:#F2B21B"></i>${L('Capai sasaran','Met target')}</span><span><i style="background:#F7D98A"></i>${L('Bawah sasaran','Below target')}</span><span><i style="background:#4D7CFE"></i>${L('Sasaran','Target')}</span></div></div>
+   <div class="card"><h2>⚖️ ${L('Berat badan','Body weight')}<small onclick="weightSheet()" style="cursor:pointer">+ ${L('Rekod','Log')}</small></h2>
+    ${wGoalBody(false)}
+    ${wt.length>=2 ? (()=>{ const G = wGoal(), lab = wt.map(w=>fshort(w.date)), act = wt.map(w=>w.kg), ex = wt.map(w=>G.exp(w.date));
+        if (G.t6 != null){ lab.push(L('6 bln','6 mo')); act.push(null); ex.push(G.t6); }
+        return `<div style="margin-top:12px">${svgChart({labels: lab, h:160, autoMin:true, fmt:v=>v.toFixed(0), series: [ ...(G.t6!=null?[{type:'line', data: ex, color:'#4D7CFE', dash:'6 4', w:2.5}]:[]), {type:'line', data: act, color:'#2F6B3A', w:3, dots:true} ]})}</div>
+        <div class="legend"><span><i style="background:#2F6B3A"></i>${L('Berat sebenar','Actual weight')}</span>${G.t6!=null?`<span><i style="background:#4D7CFE"></i>${L('Laluan sasaran','Target path')}</span>`:''}</div>`; })()
+      : `<p class="mut" style="margin-top:10px">${L('Rekod berat sekurang-kurangnya 2 kali untuk melihat trend.','Log weight at least twice to see the trend.')}</p>`}</div>
+   <div class="card"><h2>📸 ${L('Sebelum & selepas','Before & after')}</h2><p class="mut" style="margin-top:-4px">${L('Ambil 2 foto setiap kali: dari <b>depan</b> dan dari <b>sisi</b>. Foto kekal dalam telefon anda sahaja.','Take 2 photos each time: from the <b>front</b> and the <b>side</b>. Photos stay on your phone only.')}</p>
+    <div class="opt" style="margin-bottom:6px">${PHOTO_SETS.map(t=>`<button onclick="photoStart('${t[0]}','${t[1]}')">📷 ${L(...t)}</button>`).join('')}</div>
+    <div id="phs"></div></div>
+   <div class="card"><h2>${L('Lencana','Badges')}<small>${badges.filter(b=>b[2]).length}/${badges.length}</small></h2><div class="badges">${badges.map(b=>`<div class="badge ${b[2]?'on':''}"><div class="hx" style="${b[2]?'background:'+b[3]:''}">${b[0]}</div>${b[1]}</div>`).join('')}</div></div>
+   <div class="card"><h2>${L('Rekod terkini','Recent records')}</h2>${recordsList()}</div></main>`;
+  return h;
+}
+function drawJourney(){
+  const pb = $('#jprog'), base = $('#jbase'); if (!pb) return;
+  const {now, W, P} = weeks(), len = base.getTotalLength(), f = Math.min(1, now/25);
+  pb.setAttribute('stroke-dasharray', `${len*f} ${len}`);
+  const pt = k => base.getPointAtLength(len*k);
+  const a = pt(f), m3 = pt(12/25), m6 = pt(1), s0 = pt(0), met3 = W.slice(0,13).some(w=>w.min>=P.goal3);
+  const txt = (x,y,t,c,anc='middle',w=700) => `<text x="${x}" y="${y}" font-size="10.5" font-weight="${w}" fill="${c}" text-anchor="${anc}">${t}</text>`;
+  $('#jmarks').innerHTML = `<circle cx="${s0.x}" cy="${s0.y}" r="9" fill="#FFC94D" stroke="#fff" stroke-width="3"/>${txt(s0.x+2,s0.y-14,L('Mula','Start'),'#7A7056','start')}
+   <circle cx="${m3.x}" cy="${m3.y}" r="10" fill="${met3?'#F2B21B':'#fff'}" stroke="#F2B21B" stroke-width="4"/>${txt(m3.x,m3.y+28,'⭐ '+L('3 bulan','3 mo'),'#2E2A1F')}
+   <circle cx="${m6.x}" cy="${m6.y}" r="11" fill="#fff" stroke="#E07A5F" stroke-width="4"/>${txt(m6.x-4,m6.y+30,'🏆 '+L('6 bulan','6 mo'),'#2E2A1F','end')}
+   <circle cx="${a.x}" cy="${a.y}" r="14" fill="#2F6B3A" stroke="#fff" stroke-width="3"/>${txt(a.x,a.y+4,esc((S.profile.name||'?')[0].toUpperCase()),'#fff','middle',800)}${txt(Math.max(30,Math.min(300,a.x)),a.y-21,L(`Anda · M${now+1}`,`You · W${now+1}`),'#2F6B3A','middle',800)}`;
+}
+function recordsList(){
+  const items = [...S.logs.map(g=>({d:g.date, ts:g.ts, k:'log', g})), ...Object.entries(S.steps).map(([d,v])=>({d, ts:0, k:'st', v})), ...S.weights.map(w=>({d:w.date, ts:-1, k:'wt', w}))]
+    .sort((a,b)=>b.d.localeCompare(a.d)||b.ts-a.ts).slice(0,15);
+  if (!items.length) return `<p class="mut">${L('Belum ada rekod.','No records yet.')}</p>`;
+  return items.map(it=>{
+    if (it.k==='log'){ const g=it.g; return `<div class="logi"><div><b>${actName(g.act)}</b><div class="mut">${fdate(g.date)} · ${g.src==='sensor'?'📱':'✍️'}${g.glu1?' · '+L('Glukosa','Glucose')+' '+g.glu1+(g.glu2?'→'+g.glu2:''):''}</div></div><div class="right"><div><b>${g.sets?g.sets+' set':g.min+' min'}</b>${g.steps?`<div class="mut">${num(g.steps)} ${L('langkah','steps')}</div>`:''}</div><button class="x" onclick="delLog(${g.ts})" aria-label="delete">✕</button></div></div>`; }
+    if (it.k==='st') return `<div class="logi"><div><b>👣 ${L('Langkah','Steps')}</b><div class="mut">${fdate(it.d)}</div></div><div class="right"><b>${num(it.v)}</b><button class="x" onclick="delStep('${it.d}')">✕</button></div></div>`;
+    return `<div class="logi"><div><b>⚖️ ${L('Berat','Weight')}</b><div class="mut">${fdate(it.d)}</div></div><div class="right"><div><b>${it.w.kg} kg</b>${it.w.waist?`<div class="mut">${it.w.waist} cm</div>`:''}</div><button class="x" onclick="delWeight('${it.d}')">✕</button></div></div>`;
+  }).join('');
+}
+function delLog(ts){ if(!confirm(L('Padam rekod ini?','Delete this record?'))) return; S.logs = S.logs.filter(g=>g.ts!==ts); save(); render(); }
+function delStep(d){ if(!confirm(L('Padam rekod ini?','Delete this record?'))) return; delete S.steps[d]; save(); render(); }
+function delWeight(d){ if(!confirm(L('Padam rekod ini?','Delete this record?'))) return; S.weights = S.weights.filter(w=>w.date!==d); save(); render(); }
+
+/* ---------- FOTO SEBELUM/SELEPAS (depan + sisi) ---------- */
+const PHOTO_SETS = [['Sebelum','Before'],['Bulan 1','Month 1'],['Bulan 3','Month 3'],['Bulan 6','Month 6']];
+const VIEWN = {front:['Depan','Front'], side:['Sisi','Side']};
+let PHA = null, PHB = null;
+async function photoSets(){
+  let ph = []; try { ph = (await DB.all()) || []; } catch(e){ return null; }
+  const m = {};
+  for (const p of ph){ const k = p.set || p.id; (m[k] ||= {set:k, date:p.date, label:p.label, labelEn:p.labelEn, front:null, side:null}); m[k][p.view || 'front'] = p; if (p.date < m[k].date) m[k].date = p.date; }
+  return Object.values(m).sort((a,b)=>a.date.localeCompare(b.date) || a.set.localeCompare(b.set));
+}
+const setName = x => `${esc(L(x.label, x.labelEn || x.label))} · ${fshort(x.date)}`;
+function weightNear(d){ const w = S.weights.filter(w=>w.date<=d).sort((a,b)=>b.date.localeCompare(a.date))[0]; return w ? w.kg : null; }
+async function loadPhotos(){
+  const box = $('#phs'); if (!box) return;
+  const sets = await photoSets();
+  if (sets === null){ box.innerHTML = `<p class="mut">${L('Storan foto tidak tersedia pada pelayar ini.','Photo storage not available in this browser.')}</p>`; return; }
+  if (!sets.length){ box.innerHTML = `<p class="mut">${L('Belum ada foto. Mulakan dengan foto "Sebelum".','No photos yet. Start with a "Before" set.')}</p>`; return; }
+  let h = '';
+  if (sets.length >= 2){
+    const a = sets.find(x=>x.set===PHA) || sets[0], b = sets.find(x=>x.set===PHB) || sets[sets.length-1];
+    const opt = sel => sets.map(x=>`<option value="${x.set}" ${x.set===sel.set?'selected':''}>${setName(x)}</option>`).join('');
+    const im = (x,v) => x[v] ? `<div class="im"><img src="${x[v].data}" alt=""></div>` : `<div class="im">—</div>`;
+    const wa = weightNear(a.date), wb = weightNear(b.date);
+    h += `<div class="grid2 psel" style="margin:8px 0 10px"><select onchange="PHA=this.value;loadPhotos()">${opt(a)}</select><select onchange="PHB=this.value;loadPhotos()">${opt(b)}</select></div>
+     <div class="cmpg"><div></div><div class="hd">${esc(L(a.label,a.labelEn||a.label))}${wa?`<br><span class="mut">${wa} kg</span>`:''}</div><div class="hd">${esc(L(b.label,b.labelEn||b.label))}${wb?`<br><span class="mut">${wb} kg</span>`:''}</div>
+      <div class="vl">${L(...VIEWN.front)}</div>${im(a,'front')}${im(b,'front')}<div class="vl">${L(...VIEWN.side)}</div>${im(a,'side')}${im(b,'side')}</div>
+     <p class="ctr" style="font-weight:800;margin:10px 0 4px">${Math.abs(dnum(b.date)-dnum(a.date))} ${L('hari','days')}${wa&&wb?` · ${(wb-wa>0?'+':'')+(wb-wa).toFixed(1)} kg`:''}</p>`;
+  }
+  h += `<h3 style="margin:14px 0 2px;font-size:15px">${L('Set foto','Photo sets')}</h3>` + sets.map(x=>`<div class="pset">
+     ${['front','side'].map(v=>`<div class="th" onclick="${x[v]?`photoView('${x[v].id}')`:`photoStart('${esc(x.label)}','${esc(x.labelEn||x.label)}','${x.set}','${v}')`}">${x[v]?`<img src="${x[v].data}" alt="">`:'📷'}</div>`).join('')}
+     <div style="flex:1"><b>${esc(L(x.label,x.labelEn||x.label))}</b><div class="mut">${fdate(x.date)}${!x.side||!x.front?' · '+L('ketik 📷 untuk lengkapkan','tap 📷 to complete'):''}</div></div>
+     <button class="x" onclick="delSet('${x.set}')" aria-label="delete">✕</button></div>`).join('');
+  box.innerHTML = h;
+}
+async function photoView(id){ const p = ((await DB.all())||[]).find(x=>x.id===id); if (!p) return;
+  sheet(`<h2>${esc(L(p.label,p.labelEn||p.label))} · ${L(...VIEWN[p.view||'front'])}</h2><p class="mut" style="margin-top:-4px">${fdate(p.date)}</p><img src="${p.data}" style="width:100%;border-radius:18px" alt="">
+   <div class="grid2" style="margin-top:12px"><button class="btn ter" onclick="delPhoto('${p.id}')">🗑️ ${L('Padam','Delete')}</button><button class="btn soft" onclick="closeSheet()">${L('Tutup','Close')}</button></div>`); }
+async function delPhoto(id){ if(!confirm(L('Padam foto ini?','Delete this photo?'))) return; await DB.del(id); closeSheet(); loadPhotos(); }
+async function delSet(set){ if(!confirm(L('Padam set foto ini (depan & sisi)?','Delete this photo set (front & side)?'))) return; for (const p of ((await DB.all())||[])) if ((p.set||p.id)===set) await DB.del(p.id); loadPhotos(); }
+
+/* ---------- KAMERA DALAM APP ---------- */
+let CAM = null;
+function photoStart(bm, en, set, only){
+  CAM = {label:bm, labelEn:en, set: set || ('s'+Date.now()), views: only ? [only] : ['front','side'], idx:0, facing: CAM?.facing || 'environment', timer: CAM?.timer ?? 10, auto: CAM?.auto ?? true, stream:null, shot:null};
+  sheet(`<h2>📷 ${L('Foto','Photos')} ${esc(L(bm,en))}</h2><p class="mut" style="margin-top:-4px">${CAM.views.length===2?L('2 foto: depan, kemudian sisi.','2 photos: front, then side.'):L('Foto','Photo')+' '+L(...VIEWN[only]).toLowerCase()}</p>
+   <div style="display:flex;gap:10px;margin:10px 0"><div style="flex:1;border-radius:16px;overflow:hidden;background:#2E2A1F">${guideSVG('front')}</div><div style="flex:1;border-radius:16px;overflow:hidden;background:#2E2A1F">${guideSVG('side')}</div></div>
+   <div class="tip" style="display:block"><b>${L('Tip foto yang baik','Tips for good photos')}</b><ul style="margin:6px 0 0;padding-left:18px">
+    <li>${L('Letak telefon pada paras pinggang (sandar pada rak/dinding), berdiri 2–3 meter, seluruh badan dalam bingkai.','Place the phone at waist height (lean it on a shelf/wall), stand 2–3 m away, whole body in frame.')}</li>
+    <li>${L('Guna pemasa 10 saat, atau minta ahli keluarga ambilkan.','Use the 10-second timer, or ask a family member.')}</li>
+    <li>${L('Pakaian yang sama dan agak ketat, latar dinding kosong, cahaya terang.','Same, fairly fitted clothes, plain wall, good light.')}</li>
+    <li>${L('<b>Depan:</b> tangan di sisi, kaki selebar bahu. <b>Sisi:</b> pusing ke kanan 90°.','<b>Front:</b> arms at sides, feet shoulder-width. <b>Side:</b> turn 90° to the right.')}</li></ul></div>
+   <button class="btn blk" onclick="openCam()">📷 ${L('Buka kamera','Open camera')}</button>
+   <button class="btn soft blk" style="margin-top:10px" onclick="pickFile()">🖼️ ${L('Pilih dari galeri','Choose from gallery')}</button>`);
+}
+function guideSVG(v){
+  const c = 'stroke="#fff" stroke-width="3" stroke-dasharray="8 6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"';
+  const body = v==='front'
+    ? `<circle cx="150" cy="70" r="30" ${c}/><path d="M118 112 Q150 100 182 112 L196 128 L204 230 M104 128 L96 230 M104 128 L118 112 M182 112 L196 128 M120 120 L122 236 L126 372 M180 120 L178 236 L174 372 M122 236 L178 236 M150 240 L148 372" ${c}/>`
+    : `<circle cx="152" cy="70" r="30" ${c}/><path d="M146 102 L142 116 Q126 140 130 186 Q132 226 136 240 L134 372 M150 116 Q178 140 172 196 Q168 230 160 244 L162 372 M150 130 L150 232" ${c}/>`;
+  return `<svg class="guide" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:auto;aspect-ratio:3/4"><path class="ln" d="M30 30 H270 M30 378 H270" stroke="#FFC94D" stroke-width="2" opacity=".7"/>${body}<text x="150" y="395" font-size="14" font-weight="800" fill="#FFC94D" text-anchor="middle" font-family="Montserrat,sans-serif">${L(...VIEWN[v]).toUpperCase()}</text></svg>`;
+}
+async function openCam(){
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast(L('Kamera dalam app tidak disokong — guna kamera telefon','In-app camera not supported — using phone camera')); return pickFile(); }
+  try { CAM.stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:CAM.facing, width:{ideal:1440}, height:{ideal:1920}}, audio:false}); }
+  catch(e){ toast(L('Kamera tidak dapat dibuka — guna kamera telefon','Could not open camera — using phone camera')); return pickFile(); }
+  closeSheet(); camUI();
+}
+function camUI(){
+  let o = $('#camfs'); if (!o){ o = document.createElement('div'); o.id='camfs'; o.className='camfs'; document.body.appendChild(o); }
+  const v = CAM.views[CAM.idx], n = CAM.views.length;
+  if (CAM.shot){
+    o.innerHTML = `<div class="bar"><b>${L(...VIEWN[v])} ${n>1?`(${CAM.idx+1}/${n})`:''}</b><button class="rb" onclick="closeCam()">✕</button></div>
+     <div class="cv"><div class="frame"><img src="${CAM.shot}" alt=""></div></div>
+     <div class="ctl"><button class="btn soft" onclick="CAM.shot=null;camUI()">↺ ${L('Ambil semula','Retake')}</button><button class="btn sun" onclick="usePhoto(CAM.shot)">✓ ${L('Guna foto ini','Use this photo')}</button></div>`;
+    return;
+  }
+  o.innerHTML = `<div class="bar"><b>${L('Foto','Photo')} ${L(...VIEWN[v]).toUpperCase()} ${n>1?`(${CAM.idx+1}/${n})`:''}</b><div style="display:flex;gap:8px"><button class="auto ${CAM.auto?'on':''}" onclick="toggleAuto()">AUTO ${CAM.auto?'✓':'✕'}</button><button class="rb" onclick="closeCam()">✕</button></div></div>
+   <div class="cv"><div class="frame"><video id="camv" playsinline autoplay muted class="${CAM.facing==='user'?'mirror':''}"></video>${guideSVG(v).replace('style="display:block;width:100%;height:auto;aspect-ratio:3/4"','')}<div class="cd" id="camcd"></div>
+    <div class="hint" id="camhint">${CAM.auto && CAM.autoMsg ? CAM.autoMsg : v==='front'?L('Hadap kamera, tangan di sisi. Muatkan badan dalam garis panduan.','Face the camera, arms at sides. Fit your body in the guide.'):L('Pusing ke kanan 90°, tangan di sisi. Muatkan badan dalam garis panduan.','Turn 90° right, arms at sides. Fit your body in the guide.')}</div></div></div>
+   <div class="ctl"><button class="rb" onclick="flipCam()" aria-label="flip">🔄</button><button class="shut" id="camshut" onclick="shutter()" aria-label="${L('Ambil','Capture')}"></button><button class="rb" onclick="CAM.timer = CAM.timer===10?3:CAM.timer===3?0:10; this.textContent = CAM.timer? '⏱'+CAM.timer : '⏱0'">⏱${CAM.timer}</button></div>`;
+  const vid = $('#camv'); vid.srcObject = CAM.stream; vid.play().catch(()=>{});
+  CAM.okSince = null; if (CAM.auto) startAuto();
+}
+async function flipCam(){ CAM.facing = CAM.facing==='user' ? 'environment' : 'user'; stopStream(); try { CAM.stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:CAM.facing, width:{ideal:1440}, height:{ideal:1920}}, audio:false}); camUI(); } catch(e){ toast(L('Gagal menukar kamera','Could not switch camera')); } }
+/* ---------- PENGESANAN BADAN (auto-tangkap) ----------
+   MediaPipe Pose Landmarker (lite) dimuat turun sekali bila kamera dibuka; perlukan internet kali pertama. */
+let POSE = null, POSE_LOADING = null;
+function loadPose(){
+  if (POSE) return Promise.resolve(POSE);
+  if (POSE_LOADING) return POSE_LOADING;
+  POSE_LOADING = (async()=>{
+    let m = null, base = '';
+    for (const b of ['https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14','https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision']){
+      try { m = await import(b + '/vision_bundle.mjs'); base = b; break; } catch(e){}
+    }
+    if (!m) throw new Error('mediapipe');
+    const fs = await m.FilesetResolver.forVisionTasks(base + '/wasm');
+    const opt = d => ({ baseOptions:{ modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task', delegate:d }, runningMode:'VIDEO', numPoses:1 });
+    try { POSE = await m.PoseLandmarker.createFromOptions(fs, opt('GPU')); } catch(e){ POSE = await m.PoseLandmarker.createFromOptions(fs, opt('CPU')); }
+    return POSE;
+  })().catch(e=>{ POSE_LOADING = null; throw e; });
+  return POSE_LOADING;
+}
+function camHint(t){ CAM.autoMsg = t; const h = $('#camhint'); if (h) h.textContent = t; }
+function toggleAuto(){ CAM.auto = !CAM.auto; if (!CAM.auto){ cancelAnimationFrame(CAM.raf); CAM.raf = null; if (CAM.cdAuto) cancelCd(); setGuideOk(false); CAM.autoMsg = ''; } camUI(); }
+function startAuto(){
+  if (POSE){ if (!CAM.raf) autoLoop(); return; }
+  camHint(L('Memuatkan pengesan badan…','Loading body detector…'));
+  loadPose().then(()=>{ if (CAM && CAM.stream && CAM.auto && !CAM.shot){ camHint(L('Berdiri dalam garis panduan — gambar diambil automatik.','Stand inside the guide — the photo is taken automatically.')); autoLoop(); } })
+   .catch(()=>{ if (CAM){ CAM.auto = false; CAM.autoMsg = ''; camUI(); toast(L('Auto tidak tersedia (perlu internet). Tekan butang kuning untuk ambil gambar.','Auto unavailable (needs internet). Tap the yellow button to capture.')); } });
+}
+function autoLoop(){
+  if (!CAM || !CAM.stream || CAM.shot || !CAM.auto || !POSE) { if (CAM) CAM.raf = null; return; }
+  CAM.raf = requestAnimationFrame(autoLoop);
+  const now = performance.now(); if (now - (CAM.lastDet||0) < 150) return; CAM.lastDet = now;
+  const v = $('#camv'); if (!v || v.readyState < 2 || !v.videoWidth) return;
+  let r; try { r = POSE.detectForVideo(v, now); } catch(e){ return; }
+  onPose(checkPose(r && r.landmarks && r.landmarks[0], v.videoWidth, v.videoHeight, CAM.views[CAM.idx]));
+}
+/* Semak sama ada badan berada dalam garis panduan (koordinat bingkai 3:4 yang dipaparkan) */
+function checkPose(lm, vw, vh, view){
+  if (!lm || lm.length < 29) return {ok:false, msg:L('Badan tidak dikesan — berdiri di hadapan kamera.','No body detected — stand in front of the camera.')};
+  const tr = 3/4; let fx = x=>x, fy = y=>y;
+  if (vw/vh > tr){ const fw = (vh*tr)/vw, x0 = (1-fw)/2; fx = x => (x-x0)/fw; } else { const fh = (vw/tr)/vh, y0 = (1-fh)/2; fy = y => (y-y0)/fh; }
+  const P = i => ({x: fx(lm[i].x), y: fy(lm[i].y), v: lm[i].visibility ?? 1});
+  const nose = P(0), ls = P(11), rs = P(12), lh = P(23), rh = P(24), la = P(27), ra = P(28);
+  const key = [nose, ls, rs, lh, rh, la, ra];
+  const ankY = Math.max(la.y, ra.y), hipX = (lh.x + rh.x)/2, shW = Math.abs(ls.x - rs.x);
+  if (ankY > 1.0 || Math.min(la.v, ra.v) < 0.4) return {ok:false, msg:L('Kaki tidak kelihatan — undur ke belakang sedikit.','Feet not visible — step back a little.')};
+  if (nose.y < 0.04) return {ok:false, msg:L('Kepala terpotong — undur ke belakang.','Head is cut off — step back.')};
+  if (key.some(p=>p.x < 0.04 || p.x > 0.96)) return {ok:false, msg:L('Bergerak ke tengah bingkai.','Move to the centre of the frame.')};
+  if (hipX < 0.38) return {ok:false, msg:L('Ke kanan sedikit.','Move a little to the right.')};
+  if (hipX > 0.62) return {ok:false, msg:L('Ke kiri sedikit.','Move a little to the left.')};
+  if (ankY - nose.y < 0.62) return {ok:false, msg:L('Terlalu jauh — dekat sedikit ke kamera.','Too far — come a little closer.')};
+  if (ankY < 0.8) return {ok:false, msg:L('Turunkan telefon atau undur sedikit supaya kaki di garis bawah.','Lower the phone or step back so your feet reach the bottom line.')};
+  if (view === 'front' && shW < 0.12) return {ok:false, msg:L('Hadap terus ke kamera.','Face the camera directly.')};
+  if (view === 'side' && shW > 0.10) return {ok:false, msg:L('Pusing ke sisi (90°).','Turn sideways (90°).')};
+  return {ok:true, msg:L('Bagus! Kekal begitu…','Great! Hold still…')};
+}
+function setGuideOk(ok){ const g = document.querySelector('.camfs .guide'); if (g) g.classList.toggle('ok', ok); }
+function cancelCd(){ clearInterval(CAM.cd); CAM.cd = null; CAM.cdAuto = false; const cd = $('#camcd'); if (cd){ cd.textContent = ''; cd.classList.remove('go'); } const sh = $('#camshut'); if (sh) sh.style.opacity = 1; }
+function onPose(res){
+  CAM.okNow = res.ok; setGuideOk(res.ok); camHint(res.msg);
+  if (!res.ok){ CAM.okSince = null; if (CAM.cd && CAM.cdAuto) cancelCd(); return; }
+  CAM.okSince ??= performance.now();
+  if (!CAM.cd && performance.now() - CAM.okSince > 500){
+    let t = 3; const cd = $('#camcd'); CAM.cdAuto = true; cd.classList.add('go'); cd.textContent = t; try { navigator.vibrate && navigator.vibrate(80); } catch(e){}
+    CAM.cd = setInterval(()=>{
+      if (!CAM.okNow){ cancelCd(); return; }
+      t--; try { navigator.vibrate && navigator.vibrate(80); } catch(e){}
+      if (t <= 0){ clearInterval(CAM.cd); CAM.cd = null; CAM.cdAuto = false; cd.textContent = ''; cd.classList.remove('go'); snap(); if (CAM && CAM.shot) usePhoto(CAM.shot); } else cd.textContent = t;
+    }, 1000);
+  }
+}
+function stopStream(){ try { CAM && CAM.stream && CAM.stream.getTracks().forEach(t=>t.stop()); } catch(e){} }
+function closeCam(){ if (CAM){ cancelAnimationFrame(CAM.raf); CAM.raf = null; } if (CAM && CAM.cd) clearInterval(CAM.cd); stopStream(); const o=$('#camfs'); if (o) o.remove(); if (CAM) CAM.stream = null; loadPhotos(); }
+function shutter(){
+  if (CAM.cd && CAM.cdAuto) cancelCd();
+  if (CAM.cd) return;
+  let t = CAM.timer; const cd = $('#camcd');
+  if (!t) return snap();
+  cd.textContent = t; $('#camshut').style.opacity = .4;
+  CAM.cd = setInterval(()=>{ t--; try { navigator.vibrate && navigator.vibrate(60); } catch(e){}
+    if (t <= 0){ clearInterval(CAM.cd); CAM.cd = null; cd.textContent=''; snap(); } else cd.textContent = t; }, 1000);
+}
+function snap(){
+  if (CAM.raf){ cancelAnimationFrame(CAM.raf); CAM.raf = null; }
+  const v = $('#camv'); if (!v || !v.videoWidth) return toast(L('Kamera belum sedia','Camera not ready'));
+  const vw = v.videoWidth, vh = v.videoHeight, tr = 3/4; let sw = vw, sh = vh;
+  if (vw/vh > tr) sw = vh*tr; else sh = vw/tr;
+  const k = Math.min(1, 1000/sh), c = document.createElement('canvas'); c.width = Math.round(sw*k); c.height = Math.round(sh*k);
+  const g = c.getContext('2d'); if (CAM.facing==='user'){ g.translate(c.width,0); g.scale(-1,1); }
+  g.drawImage(v, (vw-sw)/2, (vh-sh)/2, sw, sh, 0, 0, c.width, c.height);
+  CAM.shot = c.toDataURL('image/jpeg', 0.82); camUI();
+}
+async function usePhoto(data){
+  const v = CAM.views[CAM.idx];
+  try { await DB.put({id:'p'+Date.now()+v, set:CAM.set, view:v, date:today(), label:CAM.label, labelEn:CAM.labelEn, data}); }
+  catch(e){ return toast(L('Gagal menyimpan foto','Failed to save photo')); }
+  CAM.shot = null; CAM.idx++;
+  if (CAM.idx < CAM.views.length){ toast(L('Foto depan disimpan. Sekarang pusing ke sisi.','Front photo saved. Now turn sideways.')); if ($('#camfs')){ CAM.autoMsg = ''; camUI(); } else sheet(`<h2>✓ ${L('Foto depan disimpan','Front photo saved')}</h2><p class="mut">${L('Sekarang ambil foto dari sisi (pusing ke kanan 90°).','Now take the side photo (turn 90° right).')}</p><div style="width:50%;margin:0 auto;border-radius:16px;overflow:hidden;background:#2E2A1F">${guideSVG('side')}</div><button class="btn blk" style="margin-top:14px" onclick="pickFile()">📷 ${L('Ambil foto sisi','Take side photo')}</button>`); }
+  else { toast(L('Foto disimpan ✓','Photos saved ✓')); closeCam(); closeSheet(); }
+}
+function pickFile(){
+  const f = $('#filePhoto'), v = CAM.views[CAM.idx]; f.value=''; f.setAttribute('capture','environment');
+  toast(L(`Ambil foto ${L(...VIEWN[v]).toLowerCase()}`,`Take the ${VIEWN[v][1].toLowerCase()} photo`));
+  f.onchange = async()=>{ const file=f.files[0]; if(!file) return; try { const data = await compress(file); closeSheet(); await usePhoto(data); } catch(e){ toast(L('Gagal memproses foto','Failed to process photo')); } };
+  f.click();
+}
+
+/* =====================================================================
+   LEMBARAN (sheet) & REKOD
+   ===================================================================== */
+function sheet(html){ closeSheet(); const o=document.createElement('div'); o.className='ovl'; o.id='ovl'; o.innerHTML=`<div class="sheet"><div class="grab"></div>${html}</div>`; o.onclick=e=>{ if(e.target===o && !SESS) closeSheet(); }; document.body.appendChild(o); }
+function closeSheet(){ const o=$('#ovl'); if(o) o.remove(); try{ speechSynthesis.cancel(); }catch(e){} if (EXITASK){ EXITASK = false; guard(); } }
+const actOptions = sel => [[AERO,'Aerobik','Aerobic'],[RES,'Kekuatan','Strength'],[BAL,'Imbangan/regangan','Balance/stretch']].map(([arr,b,e])=>`<optgroup label="${L(b,e)}">${arr.map(a=>`<option value="${a}" ${a===sel?'selected':''}>${actName(a)}</option>`).join('')}</optgroup>`).join('');
+function postFields(pre={}){
+  const hy = assess(S.profile).f.hypo;
+  const rp = [[3,L('Ringan — boleh menyanyi','Light — can sing')],[5,L('Sederhana — boleh bercakap','Moderate — can talk')],[7,L('Cergas — sukar bercakap','Vigorous — hard to talk')]];
+  return `<label class="f">${L('Rasa usaha (ujian bercakap)','Effort (talk test)')}</label><div class="opt" id="rpe">${rp.map(([v,t])=>`<button type="button" data-v="${v}" class="${(pre.rpe||5)==v?'on':''}" onclick="document.querySelectorAll('#rpe button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${t}</button>`).join('')}</div>
+   ${hy?`<div class="grid2"><div><label class="f">${L('Glukosa sebelum','Glucose before')}</label><input type="number" step="0.1" id="g_glu1" inputmode="decimal" value="${pre.glu1??''}" placeholder="mmol/L"></div><div><label class="f">${L('Glukosa selepas','Glucose after')}</label><input type="number" step="0.1" id="g_glu2" inputmode="decimal" placeholder="mmol/L"></div></div>`:''}
+   <label class="f">${L('Ada simptom?','Any symptoms?')}</label>
+   <label class="chk" style="border-color:#B9DDA1;background:var(--gl)"><input type="checkbox" id="sy_none" checked onchange="symNone(this)"><div><b>${L('Tiada sebarang simptom','No symptoms')}</b></div></label>
+   <label class="chk"><input type="checkbox" id="sy_chest" class="sy" onchange="symOther()"><div>${L('Sakit/sesak dada, berdebar luar biasa','Chest pain/tightness, unusual palpitations')}</div></label>
+   <label class="chk"><input type="checkbox" id="sy_dizzy" class="sy" onchange="symOther()"><div>${L('Pening / hampir pitam','Dizzy / nearly fainted')}</div></label>
+   ${hy?`<label class="chk"><input type="checkbox" id="sy_hypo" class="sy" onchange="symOther()"><div>${L('Tanda hipoglisemia (menggeletar, berpeluh, lapar, keliru)','Hypoglycaemia signs (shaky, sweaty, hungry, confused)')}</div></label>`:''}
+   <label class="chk"><input type="checkbox" id="sy_pain" class="sy" onchange="symOther()"><div>${L('Sakit sendi/otot berpanjangan','Persistent joint/muscle pain')}</div></label>
+   <label class="f">${L('Catatan','Notes')}</label><textarea id="g_note"></textarea>`;
+}
+function symNone(el){ if (el.checked) document.querySelectorAll('input.sy').forEach(c=>c.checked=false); else if (![...document.querySelectorAll('input.sy')].some(c=>c.checked)) el.checked = true; }
+function symOther(){ const any = [...document.querySelectorAll('input.sy')].some(c=>c.checked), n = $('#sy_none'); if (n) n.checked = !any; }
+function readPost(){
+  const v=id=>{const e=$('#'+id);return e?e.value:'';}, c=id=>{const e=$('#'+id);return !!(e&&e.checked);};
+  const on = document.querySelector('#rpe button.on');
+  return { rpe: on? +on.dataset.v : null, glu1: v('g_glu1')? +v('g_glu1'):null, glu2: v('g_glu2')? +v('g_glu2'):null, note: v('g_note').trim(), sym: ['chest','dizzy','hypo','pain'].filter(k=>c('sy_'+k)) };
+}
+function hypoText(){ return `<div class="tip" style="display:block"><b>${L('Jika glukosa <4.0 mmol/L atau ada tanda hipoglisemia:','If glucose <4.0 mmol/L or signs of hypoglycaemia:')}</b><ol style="margin:6px 0 0;padding-left:20px">
+  <li>${L('Berhenti bersenam.','Stop exercising.')}</li><li>${L('Ambil 15 g gula cepat: ½ cawan jus buah, 3 sudu teh gula dalam air, atau 3–4 biji gula-gula.','Take 15 g fast sugar: ½ cup juice, 3 tsp sugar in water, or 3–4 sweets.')}</li>
+  <li>${L('Tunggu 15 minit, semak semula. Ulang jika masih rendah.','Wait 15 minutes, recheck. Repeat if still low.')}</li><li>${L('Selepas pulih, makan snek (roti/biskut).','Once recovered, eat a snack (bread/biscuits).')}</li></ol></div>`; }
+function afterSave(g){
+  save(); closeSheet(); render();
+  if (g.sym && (g.sym.includes('chest') || g.sym.includes('dizzy'))) sheet(`<h2>⚠️ ${L('Perhatian','Attention')}</h2><div class="act bad"><p>${L(`Anda melaporkan sakit dada atau pening. Berhenti bersenam dan berehat. Jika sakit dada berterusan lebih 5 minit atau teruk, hubungi <b>${CONFIG.emergency}</b> segera. Jumpa doktor sebelum bersenam semula.`,`You reported chest pain or dizziness. Stop and rest. If chest pain lasts more than 5 minutes or is severe, call <b>${CONFIG.emergency}</b> now. See a doctor before exercising again.`)}</p></div><button class="btn blk" onclick="closeSheet()">OK</button>`);
+  else if ((g.sym && g.sym.includes('hypo')) || (g.glu2 && g.glu2 < 4)) sheet(`<h2>⚠️ ${L('Hipoglisemia','Hypoglycaemia')}</h2>${hypoText()}<p class="mut">${L('Beritahu doktor/klinik tentang episod ini — dos ubat mungkin perlu diubah.','Tell your doctor/clinic — your medicine dose may need adjusting.')}</p><button class="btn blk" onclick="closeSheet()">OK</button>`);
+  else toast(L('Rekod disimpan ✓','Record saved ✓'));
+}
+function startMenu(){
+  if (SESS) return sessUI();
+  const m = menuFor();
+  sheet(`<h2>${L('Jom mula!','Let\'s start!')}</h2>
+   <button class="btn blk" style="margin:6px 0 12px" onclick="sessionPick('${m.aero[0]}')">▶ ${L('Sesi aerobik','Aerobic session')} · ${actName(m.aero[0])}</button>
+   <div class="grid2">${params().resist?`<button class="btn ter" onclick="routine('res')">💪 ${L('Kekuatan','Strength')}</button>`:''}<button class="btn sun" onclick="routine('bal')">🧘 ${L('Regangan','Stretch')}</button></div>
+   <div class="grid3" style="margin-top:14px"><button class="btn soft sm" onclick="logSheet()">✍️ ${L('Manual','Manual')}</button><button class="btn soft sm" onclick="stepSheet()">👣 ${L('Langkah','Steps')}</button><button class="btn soft sm" onclick="weightSheet()">⚖️ ${L('Berat','Weight')}</button></div>`);
+}
+function logSheet(){
+  sheet(`<h2>✍️ ${L('Rekod manual','Manual log')}</h2>
+   <label class="f">${L('Tarikh','Date')}</label><input type="date" id="g_date" value="${today()}" max="${today()}">
+   <label class="f">${L('Aktiviti','Activity')}</label><select id="g_act">${actOptions(menuFor().aero[0])}</select>
+   <label class="f">${L('Tempoh (minit)','Duration (min)')}</label><input type="number" id="g_min" inputmode="numeric" value="30">
+   ${postFields()}
+   <div style="display:flex;gap:10px;margin-top:16px"><button class="btn soft" onclick="closeSheet()">${L('Batal','Cancel')}</button><button class="btn" style="flex:1" onclick="saveManual()">${L('Simpan','Save')}</button></div>`);
+}
+function saveManual(){
+  const date=$('#g_date').value, act=$('#g_act').value, min=+$('#g_min').value;
+  if (!date || date>today()) return toast(L('Tarikh tidak sah','Invalid date'));
+  if (!(min>0 && min<=300)) return toast(L('Masukkan tempoh 1–300 minit','Enter 1–300 minutes'));
+  const g = Object.assign({ts:Date.now(), date, act, min, src:'self'}, readPost()); S.logs.push(g); afterSave(g);
+}
+function stepSheet(remind){
+  sheet(`<h2>👣 ${remind?L('Berapa langkah anda hari ini?','How many steps today?'):L('Langkah harian','Daily steps')}</h2>${remind?`<p style="margin:-2px 0 6px;font-weight:600">${L('Sebelum tidur, jom rekod langkah hari ini supaya kemajuan anda tepat.','Before bed, log today\'s steps so your progress stays accurate.')}</p>`:''}<p class="mut">${L('Salin jumlah langkah daripada app Kesihatan / Google Fit / Samsung Health.','Copy the step total from your Health / Google Fit / Samsung Health app.')}</p>
+   <label class="f">${L('Tarikh','Date')}</label><input type="date" id="s_date" value="${today()}" max="${today()}">
+   <label class="f">${L('Jumlah langkah','Total steps')}</label><input type="number" id="s_n" inputmode="numeric" value="${S.steps[today()]??''}">
+   <div style="display:flex;gap:10px;margin-top:16px"><button class="btn soft" onclick="closeSheet()">${L('Batal','Cancel')}</button><button class="btn" style="flex:1" onclick="saveSteps()">${L('Simpan','Save')}</button></div>`);
+}
+function saveSteps(){ const d=$('#s_date').value, n=+$('#s_n').value; if(!d||d>today()) return toast(L('Tarikh tidak sah','Invalid date')); if(!($('#s_n').value!=='' && n>=0&&n<=60000)) return toast(L('Nilai tidak sah','Invalid value')); S.steps[d]=n; save(); closeSheet(); render(); toast(L('Disimpan ✓','Saved ✓')); }
+function weightSheet(){
+  sheet(`<h2>⚖️ ${L('Berat & pinggang','Weight & waist')}</h2>
+   <label class="f">${L('Tarikh','Date')}</label><input type="date" id="w_date" value="${today()}" max="${today()}">
+   <div class="grid2"><div><label class="f">${L('Berat (kg)','Weight (kg)')}</label><input type="number" step="0.1" id="w_kg" inputmode="decimal"></div><div><label class="f">${L('Pinggang (cm)','Waist (cm)')}</label><input type="number" step="0.5" id="w_wa" inputmode="decimal"></div></div>
+   <div style="display:flex;gap:10px;margin-top:16px"><button class="btn soft" onclick="closeSheet()">${L('Batal','Cancel')}</button><button class="btn" style="flex:1" onclick="saveWeight()">${L('Simpan','Save')}</button></div>`);
+}
+function saveWeight(){ const d=$('#w_date').value, kg=+$('#w_kg').value, wa=$('#w_wa').value?+$('#w_wa').value:null; if(!(kg>=30&&kg<=250)) return toast(L('Berat tidak sah','Invalid weight')); S.weights=S.weights.filter(w=>w.date!==d); S.weights.push({date:d,kg,waist:wa}); save(); closeSheet(); render(); toast(L('Disimpan ✓','Saved ✓')); }
+
+/* ---------- RUTIN KEKUATAN / IMBANGAN ---------- */
+let RT = null;
+function routine(kind){
+  const m = menuFor(), rx = rxFor(weeks().W[weeks().now].level), list = kind==='res' ? m.res.slice(0,5) : m.bal;
+  RT = {kind, list, done:new Set(), t0:Date.now()};
+  const dose = kind==='res' ? `${rx.res.sets} set × ${rx.res.reps} ${L('ulangan','reps')}` : L('Tahan 20–30 saat setiap sisi','Hold 20–30 s each side');
+  sheet(`<h2>${kind==='res'?'💪 '+L('Sesi kekuatan','Strength session'):'🧘 '+L('Imbangan & regangan','Balance & stretch')}</h2><p class="mut" style="margin-top:-4px">${dose}. ${L('Ketik ✓ bila selesai setiap senaman.','Tap ✓ when each exercise is done.')}</p>
+   ${list.map(id=>`<div class="ex"><div class="fg" onclick="exSheet('${id}', true)">${figSVG(EXM[id], false)}</div><div style="flex:1" onclick="exSheet('${id}', true)"><div class="nm">${actName(id)}</div><div class="mut">${L('Ketik untuk panduan','Tap for guide')}</div></div><button class="ck" style="position:static;width:40px;height:40px;font-size:18px" id="rt_${id}" onclick="rtTick('${id}')"></button></div>`).join('')}
+   <button class="btn blk" style="margin-top:14px" onclick="rtSave()">${L('Selesai — simpan sesi','Done — save session')}</button>`);
+}
+function rtTick(id){ if (!RT) return; RT.done.has(id) ? RT.done.delete(id) : RT.done.add(id); const b=$('#rt_'+id); b.classList.toggle('on', RT.done.has(id)); b.textContent = RT.done.has(id)?'✓':''; }
+function rtSave(){
+  if (!RT || !RT.done.size) return toast(L('Tandakan sekurang-kurangnya satu senaman','Tick at least one exercise'));
+  const rx = rxFor(weeks().W[weeks().now].level), min = Math.max(5, Math.round((Date.now()-RT.t0)/60000));
+  const g = {ts:Date.now(), date:today(), act: RT.kind==='res'?'res_routine':'bal_routine', min, sets: RT.kind==='res'?rx.res.sets:null, src:'self', note: [...RT.done].map(actName).join(', ')};
+  S.logs.push(g); RT = null; afterSave(g);
+}
+
+/* ---------- SESI DENGAN SENSOR ---------- */
+let SESS = null, WAKE = null;
+function sessionPick(act){
+  if (SESS) return sessUI();
+  const hy = assess(S.profile).f.hypo, rx = rxFor(weeks().W[weeks().now].level), canSensor = 'DeviceMotionEvent' in window;
+  sheet(`<h2>▶ ${L('Mula sesi','Start session')}</h2>
+   <label class="f">${L('Aktiviti','Activity')}</label><select id="ss_act">${actOptions(act || menuFor().aero[0])}</select>
+   <p class="mut">${L(`Sasaran sesi: <b>${rx.perSess} minit</b>. Pemasa tetap berjalan walaupun app ditutup atau telefon dikunci.`,`Session target: <b>${rx.perSess} min</b>. The timer keeps running even if the app is closed or the phone is locked.`)}</p>
+   ${canSensor?`<label class="chk"><input type="checkbox" id="ss_sensor" ${S.useSensor?'checked':''}><div><b>${L('Kira langkah guna sensor telefon','Count steps with the phone sensor')}</b><div class="mut">${L('Anggaran sahaja. Skrin app mesti kekal terbuka — guna lebih bateri.','Estimate only. The app screen must stay on — uses more battery.')}</div></div></label>`:''}
+   ${hy?`<div class="tip" style="display:block"><b>${L('Semak glukosa dahulu','Check glucose first')}</b><br>${L('Jika <5.6 mmol/L, ambil 15 g karbohidrat (½ cawan jus / 3 sudu teh gula dalam air) sebelum mula. Jika >16.7 mmol/L dan rasa tidak sihat, tangguhkan.','If <5.6 mmol/L, take 15 g carbohydrate (½ cup juice / 3 tsp sugar in water) first. If >16.7 mmol/L and unwell, postpone.')}</div>
+    <label class="f">${L('Glukosa sebelum (mmol/L)','Glucose before (mmol/L)')}</label><input type="number" step="0.1" id="ss_glu" inputmode="decimal" placeholder="${L('pilihan','optional')}">`:''}
+   <div style="display:flex;gap:10px;margin-top:16px"><button class="btn soft" onclick="closeSheet()">${L('Batal','Cancel')}</button><button class="btn" style="flex:1" onclick="startSession()">▶ ${L('Mula','Start')}</button></div>`);
+}
+const persistSess = () => { S.sess = SESS ? {act:SESS.act, glu:SESS.glu, acc:SESS.acc, t0:SESS.t0, run:SESS.run} : null; save(); };
+async function startSession(){
+  const act = $('#ss_act').value, glu = $('#ss_glu') && $('#ss_glu').value ? +$('#ss_glu').value : null;
+  if (glu != null && glu < 5.6 && !confirm(L('Glukosa anda rendah. Sudahkah anda ambil karbohidrat? Tekan OK untuk teruskan.','Your glucose is low. Have you taken carbohydrate? Press OK to continue.'))) return;
+  if (glu != null && glu > 16.7 && !confirm(L('Glukosa anda tinggi. Jika anda rasa tidak sihat, tangguhkan senaman. Teruskan?','Your glucose is high. If you feel unwell, postpone. Continue?'))) return;
+  let sensor = !!($('#ss_sensor') && $('#ss_sensor').checked); S.useSensor = sensor;
+  try { if (sensor && typeof DeviceMotionEvent.requestPermission === 'function') sensor = (await DeviceMotionEvent.requestPermission()) === 'granted'; } catch(e){ sensor = false; }
+  SESS = {act, glu, acc:0, t0:Date.now(), run:true, steps:0, last:0, lp:9.81, up:false, got:false, sensor};
+  persistSess(); sessUI();
+}
+async function sessUI(){
+  if (SESS.sensor){ window.removeEventListener('devicemotion', onMotion); window.addEventListener('devicemotion', onMotion); try { if ('wakeLock' in navigator && !WAKE) WAKE = await navigator.wakeLock.request('screen'); } catch(e){} }
+  const rx = rxFor(weeks().W[weeks().now].level), e = EXM[SESS.act];
+  sheet(`<div class="sess">${e?`<div style="width:150px;height:170px;margin:0 auto;border-radius:24px;overflow:hidden">${figSVG(e)}</div>`:''}<h2 style="margin-top:10px">${actName(SESS.act)}</h2>
+   <div class="clock" id="ss_clk">00:00</div><div class="mut">${L('Sasaran','Target')} ${rx.perSess} ${L('minit','min')}</div>
+   <div class="pbar" style="margin:12px 0"><i id="ss_bar" style="width:0"></i></div>
+   ${SESS.sensor?`<div class="stp" id="ss_stp">0</div><div class="mut" id="ss_sen">${L('langkah (anggaran sensor) — biarkan skrin terbuka','steps (sensor estimate) — keep the screen on')}</div>`
+     :`<div class="mut">${L('Pemasa sahaja. Anda boleh kunci telefon — masa terus dikira.','Timer only. You can lock the phone — time keeps counting.')}</div>`}
+   <div class="grid2" style="margin-top:18px"><button class="btn soft" id="ss_pause" onclick="pauseSession()">${SESS.run?'⏸ '+L('Jeda','Pause'):'▶ '+L('Sambung','Resume')}</button><button class="btn ter" onclick="endSession()">⏹ ${L('Tamat','Finish')}</button></div>
+   <p class="mut" style="margin-top:14px">${L('Berhenti jika sakit dada, sesak nafas teruk atau pening.','Stop if chest pain, severe breathlessness or dizziness.')}</p></div>`);
+  clearInterval(SESS.tick);
+  const tick = ()=>{ if (!SESS) return; const s = elapsed(), c = $('#ss_clk'); if(!c) return; c.textContent = (s>=3600? Math.floor(s/3600)+':':'') + pad(Math.floor(s/60)%60)+':'+pad(s%60); $('#ss_bar').style.width = Math.min(100, s/60/rx.perSess*100)+'%';
+    const st = $('#ss_stp'); if (st) st.textContent = num(SESS.steps); if (SESS.sensor && !SESS.got && s>8 && $('#ss_sen')) $('#ss_sen').textContent = L('Tiada isyarat sensor — masa sahaja direkod','No sensor signal — time only'); };
+  tick(); SESS.tick = setInterval(tick, 500);
+}
+const elapsed = () => Math.floor((SESS.acc + (SESS.run ? Date.now()-SESS.t0 : 0))/1000);
+function onMotion(e){
+  if (!SESS || !SESS.run) return; const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
+  SESS.got = true; const m = Math.hypot(a.x, a.y, a.z); SESS.lp = SESS.lp*0.75 + m*0.25; const t = Date.now();
+  if (!SESS.up && SESS.lp > 11.0 && t - SESS.last > 280){ SESS.up = true; SESS.steps++; SESS.last = t; }
+  else if (SESS.up && SESS.lp < 9.8) SESS.up = false;
+}
+function pauseSession(){ if (!SESS) return; if (SESS.run){ SESS.acc += Date.now()-SESS.t0; SESS.run=false; $('#ss_pause').innerHTML='▶ '+L('Sambung','Resume'); } else { SESS.t0=Date.now(); SESS.run=true; $('#ss_pause').innerHTML='⏸ '+L('Jeda','Pause'); } persistSess(); }
+function endSession(){
+  const sec = elapsed(), min = Math.max(1, Math.round(sec/60)), x = SESS;
+  clearInterval(x.tick); window.removeEventListener('devicemotion', onMotion); try{ WAKE && WAKE.release(); }catch(e){} WAKE=null; SESS = null; persistSess();
+  if (sec < 30){ closeSheet(); return toast(L('Sesi terlalu singkat — tidak disimpan','Session too short — not saved')); }
+  window._pend = {act:x.act, steps:x.got?x.steps:null, glu1:x.glu, src:x.sensor&&x.got?'sensor':'self'};
+  sheet(`<h2>🎉 ${L('Sesi tamat!','Session complete!')}</h2><div class="grid2"><div class="stat"><b>${min}</b><span>${L('minit','min')}</span></div><div class="stat"><b>${x.got?num(x.steps):'—'}</b><span>${L('langkah','steps')}</span></div></div>
+   <label class="f">${L('Betulkan tempoh jika perlu (minit)','Correct duration if needed (min)')}</label><input type="number" id="g_min" value="${Math.min(min,300)}" inputmode="numeric">
+   ${postFields({glu1:x.glu})}<button class="btn blk" style="margin-top:16px" onclick="saveSession()">${L('Simpan','Save')}</button>`);
+}
+function saveSession(){ const p = window._pend, min = +$('#g_min').value; if(!(min>0&&min<=300)) return toast(L('Tempoh tidak sah','Invalid duration'));
+  const g = Object.assign({ts:Date.now(), date:today(), act:p.act, min, steps:p.steps, src:p.src||'self'}, readPost()); if (g.glu1==null) g.glu1=p.glu1; S.logs.push(g); afterSave(g); }
+
+/* =====================================================================
+   PANDUAN
+   ===================================================================== */
+function vGuide(){
+  const list = EX.filter(e => GFILTER==='all' || (GFILTER==='mine' ? suitable(e) : e.cat===GFILTER));
+  const cats = [['mine',L('Untuk saya','For me')],['aero',L('Aerobik','Aerobic')],['res',L('Kekuatan','Strength')],['bal',L('Imbangan','Balance')],['all',L('Semua','All')]];
+  return phead(L('Panduan senaman','Exercise guide')) + `<main>
+   <div class="opt" style="margin:8px 0 4px">${cats.map(([k,t])=>`<button class="${GFILTER===k?'on':''}" onclick="GFILTER='${k}';render()">${t}</button>`).join('')}</div>
+   <div class="card">${list.map(e=>`<button class="ex" onclick="exSheet('${e.id}')"><div class="fg">${figSVG(e,false)}</div><div><div class="nm">${L(...e.nm)}</div><div class="mut">${L(...CATN[e.cat])}</div>${suitable(e)?'':`<span class="pill r">${L('Tidak disyorkan untuk anda','Not recommended for you')}</span>`}</div></button>`).join('')}</div>
+   <div class="card"><h2>${L('Ujian bercakap','Talk test')}</h2><table class="t"><tr><td>🟢 ${L('Ringan','Light')}</td><td class="r">${L('Boleh bercakap & menyanyi','Can talk & sing')}</td></tr><tr><td>🟡 ${L('Sederhana','Moderate')}</td><td class="r">${L('Boleh bercakap, tak boleh menyanyi','Can talk, cannot sing')}</td></tr><tr><td>🔴 ${L('Cergas','Vigorous')}</td><td class="r">${L('Hanya beberapa perkataan','Only a few words')}</td></tr></table></div>
+   <div class="card"><h2>🛑 ${L('Berhenti segera jika','Stop immediately if')}</h2><ul style="padding-left:20px;margin:0"><li>${L('Sakit, tekanan atau ketat di dada, lengan, rahang','Pain, pressure or tightness in chest, arm, jaw')}</li><li>${L('Sesak nafas luar biasa','Unusual breathlessness')}</li><li>${L('Pening, hampir pitam, berpeluh sejuk','Dizziness, near-fainting, cold sweat')}</li><li>${L('Jantung berdebar tidak sekata','Irregular palpitations')}</li></ul>
+    <p style="font-weight:800">${L('Kecemasan: hubungi','Emergency: call')} ${CONFIG.emergency}</p></div>
+   <div class="card"><h2>🍬 ${L('Hipoglisemia','Hypoglycaemia')}</h2><p class="mut" style="margin-top:-4px">${L('Untuk pengguna insulin / gliclazide','For insulin / gliclazide users')}</p>${hypoText()}</div>
+   <div class="card"><h2>🦶 ${L('Penjagaan kaki','Foot care')}</h2><ul style="padding-left:20px;margin:0"><li>${L('Pakai stokin & kasut bertutup yang selesa.','Wear comfortable closed shoes & socks.')}</li><li>${L('Periksa kaki sebelum dan selepas senaman.','Check feet before and after exercise.')}</li><li>${L('Jika ada luka, guna senaman duduk/berbasikal dan jumpa klinik.','If there is a wound, use seated exercise/cycling and see the clinic.')}</li></ul></div>
+   <div class="card"><h2>☀️ ${L('Cuaca panas','Hot weather')}</h2><p style="margin:0">${L('Bersenam awal pagi atau petang. Minum air secukupnya.','Exercise early morning or evening. Drink enough water.')}</p></div></main>`;
+}
+let EXSETS = {};
+function exSheet(id, fromRoutine){
+  const e = EXM[id], vid = CONFIG.videos[id], url = vid || ('https://www.youtube.com/results?search_query='+encodeURIComponent(e.yt));
+  const rx = rxFor(weeks().W[weeks().now].level), nSets = e.cat==='res' && params().resist ? rx.res.sets : 0;
+  const key = today()+id, doneN = EXSETS[key] || 0;
+  sheet(`<div style="display:flex;align-items:center;gap:12px">${fromRoutine?`<button class="btn soft sm" onclick="routine('${e.cat==='res'?'res':'bal'}')">‹</button>`:''}<div><div style="font-size:12px;font-weight:800;color:var(--ter);letter-spacing:.3px">${L(...CATN[e.cat]).toUpperCase()}</div><h2 style="margin:0">${L(...e.nm)}</h2></div></div>
+   <div class="ill">${figSVG(e)}</div>
+   ${suitable(e)?'':`<div class="act bad"><p>${L('Senaman ini tidak disyorkan berdasarkan profil anda.','This exercise is not recommended for your profile.')}</p></div>`}
+   ${e.st.map((s,i)=>`<div class="step"><b>${i+1}</b>${L(...s)}</div>`).join('')}
+   <div class="tip">⚠️ ${L(...e.cau)}</div>
+   ${nSets?`<div class="sets"><div class="h">${L('Set hari ini','Today\'s sets')}<span>${rx.res.reps} ${L('kali setiap set','reps per set')}</span></div><div class="dots">${Array.from({length:nSets},(_,i)=>`<button class="${i<doneN?'on':''}" onclick="setTick('${id}',${i},${nSets},${!!fromRoutine})">${i<doneN?'✓':i+1}</button>`).join('')}</div></div>`:''}
+   <div class="grid2" style="margin-top:14px"><button class="btn sun" onclick="speak('${id}')">🔊 ${L('Dengar','Listen')}</button><a class="btn ter" href="${url}" target="_blank" rel="noopener">▶ Video</a></div>
+   ${fromRoutine?'':`<button class="btn soft blk" style="margin-top:12px" onclick="closeSheet()">${L('Tutup','Close')}</button>`}`);
+}
+function setTick(id, i, n, fromRoutine){
+  const key = today()+id; EXSETS[key] = (EXSETS[key]||0) === i+1 ? i : i+1;
+  if (EXSETS[key] === n && !EXSETS[key+'_ok']){ EXSETS[key+'_ok'] = 1;
+    S.logs.push({ts:Date.now(), date:today(), act:id, min:Math.max(3, n*2), sets:n, src:'self'}); save();
+    toast(L('Semua set selesai — direkod ✓','All sets done — recorded ✓'));
+    if (fromRoutine && RT){ RT.done.add(id); }
+  }
+  exSheet(id, fromRoutine); if (!fromRoutine) render();
+}
+function speak(id){
+  const e = EXM[id]; if (!('speechSynthesis' in window)) return toast(L('Suara tidak disokong pada telefon ini','Voice not supported on this phone'));
+  speechSynthesis.cancel();
+  const txt = L(...e.nm) + '. ' + e.st.map((s,i)=>(i+1)+'. '+L(...s)).join(' ') + ' ' + L(...e.cau);
+  const u = new SpeechSynthesisUtterance(txt), want = S.lang==='en' ? ['en'] : ['ms','id'];
+  const v = speechSynthesis.getVoices().find(v=>want.some(w=>v.lang.toLowerCase().startsWith(w)));
+  if (v) u.voice = v; u.lang = v ? v.lang : (S.lang==='en'?'en-US':'ms-MY'); u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+
+/* =====================================================================
+   TETAPAN & MOD KLINIK
+   ===================================================================== */
+function vSet(){
+  const c = S.clinic;
+  return phead(L('Tetapan','Settings')) + `<main>
+   <div class="card"><h2>${L('Profil','Profile')}</h2><p style="margin:0 0 10px"><b>${esc(S.profile.name)}</b> · ${L('pelan bermula','plan started')} ${fdate(S.profile.start)}</p>
+    <label class="f">${L('Bahasa','Language')}</label><div class="opt"><button class="${S.lang==='bm'?'on':''}" onclick="S.lang='bm';save();render()">Bahasa Melayu</button><button class="${S.lang==='en'?'on':''}" onclick="S.lang='en';save();render()">English</button></div>
+    <div class="grid2" style="margin-top:14px"><button class="btn soft" onclick="editProfile(false)">✏️ ${L('Kemas kini profil','Update profile')}</button><button class="btn soft" onclick="if(confirm('${L('Mula pelan baharu dari minggu 1? Rekod lama kekal.','Start a new plan from week 1? Old records are kept.')}'))editProfile(true)">🔄 ${L('Pelan baharu','New plan')}</button></div></div>
+   ${installCard(true)}
+   <div class="card"><h2>🩺 ${L('Mod Klinik (MO / DE)','Clinic Mode (MO / DE)')}</h2><p class="mut" style="margin-top:-4px">${L('Untuk doktor atau Diabetes Educator menyemak dan mengubah suai preskripsi.','For doctors or Diabetes Educators to review and adjust the prescription.')}</p>
+    ${S.clinicName?`<p style="margin:0 0 8px;font-weight:700">🏥 ${esc(S.clinicName)}</p>`:''}${c?`<div class="act info"><p>${L('Diubah suai oleh','Adjusted by')} <b>${esc(c.by||'—')}</b> · ${fdate(c.date)}</p></div>`:''}<button class="btn blk" onclick="clinicOpen()">${L('Buka Mod Klinik','Open Clinic Mode')}</button></div>
+   <div class="card"><h2>💾 ${L('Sandaran data','Data backup')}</h2><p class="mut" style="margin-top:-4px">${L('Data hanya ada dalam telefon ini. Simpan sandaran secara berkala supaya tidak hilang jika tukar telefon.','Data exists only on this phone. Save a backup regularly so it is not lost if you change phones.')}${S.lastBackup?' '+L('Sandaran terakhir','Last backup')+': '+fdate(S.lastBackup)+'.':''}</p>
+    <div class="grid2"><button class="btn soft" onclick="exportData()">⬇️ ${L('Simpan','Save')}</button><button class="btn soft" onclick="importData()">⬆️ ${L('Pulihkan','Restore')}</button></div>
+    <button class="btn ter blk" style="margin-top:12px" onclick="resetAll()">🗑️ ${L('Padam semua data','Delete all data')}</button></div>
+   <div class="card"><h2>${L('Tentang','About')}</h2><p class="mut" style="text-align:justify;margin:0">${L('JomGerak dibangunkan oleh Unit NCD, Jabatan Kesihatan Negeri Kedah untuk menyokong pesakit yang mengalami masalah obesiti menjalankan aktiviti fizikal secara lebih bersistematik, terancang dan selamat. Setiap pelan disesuaikan dengan profil kesihatan pesakit, ditingkatkan secara berperingkat, dan boleh disemak serta diubah suai oleh doktor atau Diabetes Educator melalui Mod Klinik. App ini ialah alat bantu dan tidak menggantikan penilaian serta nasihat pegawai perubatan.','JomGerak was developed by the NCD Unit, Kedah State Health Department, to support patients living with obesity to be physically active in a more systematic, planned and safe way. Each plan is tailored to the patient\'s health profile, increased step by step, and can be reviewed and adjusted by a doctor or Diabetes Educator through Clinic Mode. This app is a support tool and does not replace clinical assessment and advice.')}</p><p class="mut">v${CONFIG.version}</p></div></main>`;
+}
+function clinicOpen(){
+  if (!S.pin) return staffSetup();
+  sheet(`<h2>${L('Masukkan PIN klinik','Enter clinic PIN')}</h2><input type="password" inputmode="numeric" id="pin" placeholder="PIN"><button class="btn blk" style="margin-top:14px" onclick="checkPin()">${L('Masuk','Enter')}</button>`);
+}
+async function hash(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mygerak:'+s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+async function setPin(){ const a=$('#pin1').value, b=$('#pin2').value; if(!/^\d{4,6}$/.test(a)) return toast(L('PIN mesti 4–6 digit','PIN must be 4–6 digits')); if(a!==b) return toast(L('PIN tidak sama','PINs do not match')); S.pin = await hash(a); save(); clinicForm(); }
+async function checkPin(){ if (await hash($('#pin').value) === S.pin) clinicForm(); else toast(L('PIN salah','Wrong PIN')); }
+function clinicForm(){
+  const c = S.clinic || {}, P = params(), A = P.A, p = S.profile;
+  sheet(`<h2>🩺 ${L('Mod Klinik','Clinic Mode')}</h2>${S.clinicName?`<div style="font-weight:700">🏥 ${esc(S.clinicName)}</div>`:''}<div class="mut">${esc(p.name)} · ${p.age} ${L('thn','y')} · BMI ${A.bmi.toFixed(1)}${p.hba1c?' · HbA1c '+p.hba1c+'%':''}</div>
+   <div style="margin:6px 0">${A.cats.map(x=>`<span class="pill ${x.c}">${x.t}</span>`).join('')}</div>
+   ${A.red.length?`<div class="act bad"><div class="h">${L('Tanda bahaya dilaporkan','Red flags reported')}</div><p>${A.red.join(' · ')}</p></div>
+     <label class="chk"><input type="checkbox" id="c_clr" ${c.cleared?'checked':''}><div><b>${L('Disahkan selamat untuk meningkatkan aktiviti','Cleared to progress activity')}</b><div class="mut">${L('Selepas penilaian klinikal','After clinical assessment')}</div></div></label>`:''}
+   <p class="mut">${L('Biarkan kosong untuk nilai automatik (dalam kurungan).','Leave blank for automatic values (in brackets).')}</p>
+   <div class="grid2">
+    <div><label class="f">${L('Mula (min/mgu)','Start (min/wk)')}</label><input type="number" id="c_start" value="${c.start??''}" placeholder="(${P.start})"></div>
+    <div><label class="f">${L('Tambahan/mgu','Increment/wk')}</label><input type="number" id="c_inc" value="${c.inc??''}" placeholder="(${P.inc})"></div>
+    <div><label class="f">${L('Sasaran 3 bulan','3-month target')}</label><input type="number" id="c_g3" value="${c.goal3??''}" placeholder="(${P.goal3})"></div>
+    <div><label class="f">${L('Sasaran 6 bulan','6-month target')}</label><input type="number" id="c_g6" value="${c.goal6??''}" placeholder="(${P.goal6})"></div>
+    <div><label class="f">${L('Langkah 6 bulan','Steps 6 months')}</label><input type="number" id="c_s6" value="${c.steps6??''}" placeholder="(${P.sGoal6})"></div>
+    <div><label class="f">${L('Sasaran berat 6 bln (kg)','6-month weight (kg)')}</label><input type="number" step="0.1" id="c_wt6" value="${c.wt6??''}" placeholder="(${wGoal().t6 ?? '—'})"></div>
+    <div><label class="f">${L('Hari/minggu','Days/week')}</label><input type="number" id="c_days" value="${c.days??''}" placeholder="(${P.days})"></div></div>
+   <label class="chk"><input type="checkbox" id="c_res" ${c.resist===false?'':'checked'}><div>${L('Benarkan senaman kekuatan','Allow strength training')}</div></label>
+   <label class="f">${L('Nota untuk pesakit','Note for patient')}</label><textarea id="c_note">${esc(c.note||'')}</textarea>
+   <label class="f">${L('Nama & jawatan (MO/DE)','Name & post (MO/DE)')}</label><input type="text" id="c_by" value="${esc(c.by||'')}">
+   <div style="display:flex;gap:10px;margin-top:16px"><button class="btn soft" onclick="clinicReset()">${L('Set semula','Reset')}</button><button class="btn" style="flex:1" onclick="clinicSave()">${L('Simpan','Save')}</button></div>
+   <button class="btn soft blk" style="margin-top:10px" onclick="closeSheet()">${L('Tutup','Close')}</button>`);
+}
+function clinicSave(){
+  const n = id => { const v=$('#'+id).value; return v===''?undefined:+v; };
+  const by = $('#c_by').value.trim(); if (!by) return toast(L('Sila isi nama MO/DE','Please enter MO/DE name'));
+  const days = n('c_days'); if (days !== undefined && !(days>=1 && days<=7)) return toast(L('Hari/minggu 1–7','Days/week 1–7'));
+  S.clinic = { cleared: $('#c_clr') ? $('#c_clr').checked : false, start:n('c_start'), inc:n('c_inc'), goal3:n('c_g3'), goal6:n('c_g6'), steps6:n('c_s6'), wt6:n('c_wt6'), days, resist: $('#c_res').checked, note: $('#c_note').value.trim(), by, date: today() };
+  save(); closeSheet(); render(); toast(L('Preskripsi dikemas kini ✓','Prescription updated ✓'));
+}
+function clinicReset(){ if(!confirm(L('Buang semua pelarasan klinik?','Remove all clinic adjustments?'))) return; S.clinic = null; save(); closeSheet(); render(); }
+async function exportData(){
+  let photos = []; try { photos = await DB.all() || []; } catch(e){}
+  const blob = new Blob([JSON.stringify({app:'MyGerak', v:1, exported:new Date().toISOString(), state:S, photos})], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'JomGerak-sandaran-'+today()+'.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+  S.lastBackup = today(); save();
+}
+function importData(){ const f=$('#fileImport'); f.value=''; f.onchange=async()=>{ try{ const d=JSON.parse(await f.files[0].text()); if(d.app!=='MyGerak'||!d.state) throw 0; if(!confirm(L('Gantikan data dalam telefon ini dengan sandaran?','Replace data on this phone with the backup?'))) return; S=d.state; save(); try{ await DB.clear(); for(const p of d.photos||[]) await DB.put(p); }catch(e){} TAB='home'; render(); toast(L('Data dipulihkan ✓','Data restored ✓')); }catch(e){ toast(L('Fail sandaran tidak sah','Invalid backup file')); } }; f.click(); }
+async function resetAll(){ if(!confirm(L('Padam SEMUA data termasuk foto? Tindakan ini tidak boleh dibatalkan.','Delete ALL data including photos? This cannot be undone.'))) return; localStorage.removeItem(KEY); try{ await DB.clear(); }catch(e){} S={lang:S.lang,logs:[],steps:{},weights:[],clinic:null}; save(); TAB='home'; render(); }
+
+/* =====================================================================
+   SKRIN ALU-ALUAN
+   ===================================================================== */
+const QUOTES = [
+ ['Setiap langkah kecil hari ini membina kesihatan esok.','Every small step today builds tomorrow\'s health.'],
+ ['10 minit pun bermakna. Jom mulakan!','Even 10 minutes counts. Let\'s start!'],
+ ['Otot yang aktif membantu mengawal gula dalam darah.','Active muscles help control blood sugar.'],
+ ['Konsisten lebih penting daripada laju.','Consistency matters more than speed.'],
+ ['Badan bergerak, hati gembira, gula terkawal.','Move your body, lift your mood, control your sugar.'],
+ ['Sikit-sikit, lama-lama jadi bukit.','Little by little, a hill is built.']
+];
+function splash(){
+  const p = S.profile, q = QUOTES[Math.floor(Math.random()*QUOTES.length)];
+  const d = document.createElement('div'); d.id = 'splash';
+  d.innerHTML = `${sceneSVG()}<div class="in"><img class="ico" src="icon.svg" alt=""><h1>JomGerak</h1>
+   <div class="hi">${p ? `${greet()}, ${esc(p.name)}!` : L('Preskripsi aktiviti fizikal anda','Your physical activity prescription')}</div>
+   <div class="q">“${L(...q)}”</div><div class="dots"><i></i><i></i><i></i></div></div>
+   <div class="ft">${L('Unit NCD · Jabatan Kesihatan Negeri Kedah','NCD Unit · Kedah State Health Department')}</div>`;
+  document.body.appendChild(d);
+  let done = false; const close = () => { if (done) return; done = true; d.classList.add('out'); setTimeout(()=>{ d.remove(); afterSplash(); }, 500); };
+  d.onclick = close; setTimeout(close, 4000);
+}
+function afterSplash(){
+  if (SESS) return sessUI();
+  if (!S.profile) return;
+  const h = new Date().getHours();
+  if (h >= 19 && S.steps[today()] == null && S.stepAsk !== today()){ S.stepAsk = today(); save(); stepSheet(true); }
+}
+
+/* =====================================================================
+   PASANG APP (Add to Home Screen)
+   ===================================================================== */
+let INSTALL = null;
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INSTALL = e; if (S.profile && (TAB==='home' || TAB==='set')) render(); });
+window.addEventListener('appinstalled', () => { INSTALL = null; toast(L('JomGerak dipasang ✓','JomGerak installed ✓')); render(); });
+function installCard(force){
+  if (isStandalone()) return '';
+  if (!force && S.instHide && dnum(today()) - dnum(S.instHide) < 7) return '';
+  if (!INSTALL && !isIOS() && !force) return '';
+  return `<div class="inst"><img src="icon-192.png" alt=""><div style="flex:1"><b>${L('Simpan JomGerak di telefon','Add JomGerak to your phone')}</b><p>${L('Buka terus dari skrin utama seperti app biasa.','Open it straight from your home screen like a normal app.')}</p></div>
+   <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><button class="btn sun" onclick="installApp()">${L('Pasang','Install')}</button>${force?'':`<button style="background:none;border:0;color:#fff;font-size:12px;font-weight:700;opacity:.85" onclick="S.instHide=today();save();render()">${L('Nanti','Later')}</button>`}</div></div>`;
+}
+async function installApp(){
+  if (INSTALL){ INSTALL.prompt(); try { await INSTALL.userChoice; } catch(e){} INSTALL = null; render(); return; }
+  if (isIOS()) return sheet(`<h2>📲 ${L('Pasang di iPhone','Install on iPhone')}</h2>
+   <div class="step"><b>1</b>${L('Buka pautan ini dalam <b>Safari</b>.','Open this link in <b>Safari</b>.')}</div>
+   <div class="step"><b>2</b>${L('Ketik butang <b>Kongsi</b> (petak dengan anak panah ke atas).','Tap the <b>Share</b> button (square with an up arrow).')}</div>
+   <div class="step"><b>3</b>${L('Pilih <b>Add to Home Screen / Tambah ke Skrin Utama</b>.','Choose <b>Add to Home Screen</b>.')}</div>
+   <div class="step"><b>4</b>${L('Ketik <b>Add / Tambah</b>. Ikon JomGerak akan muncul di skrin utama.','Tap <b>Add</b>. The JomGerak icon appears on your home screen.')}</div>
+   <button class="btn blk" style="margin-top:16px" onclick="closeSheet()">OK</button>`);
+  sheet(`<h2>📲 ${L('Pasang di Android','Install on Android')}</h2>
+   <div class="step"><b>1</b>${L('Buka pautan ini dalam <b>Chrome</b>.','Open this link in <b>Chrome</b>.')}</div>
+   <div class="step"><b>2</b>${L('Ketik menu <b>⋮</b> di penjuru kanan atas.','Tap the <b>⋮</b> menu at the top right.')}</div>
+   <div class="step"><b>3</b>${L('Pilih <b>Pasang aplikasi / Install app</b> atau <b>Tambah ke skrin utama</b>.','Choose <b>Install app</b> or <b>Add to Home screen</b>.')}</div>
+   <button class="btn blk" style="margin-top:16px" onclick="closeSheet()">OK</button>`);
+}
+
+/* =====================================================================
+   BUTANG KEMBALI — elak terkeluar tanpa sengaja
+   ===================================================================== */
+let EXITASK = false;
+const guard = () => { try { history.pushState({jg:1}, ''); } catch(e){} };
+window.addEventListener('popstate', () => {
+  if ($('#splash')) { guard(); return; }
+  if ($('#camfs')) { closeCam(); guard(); return; }
+  if (EXITASK) return;
+  if ($('#ovl')) { if (!SESS || !$('#ss_clk')) closeSheet(); else toast(L('Sesi sedang berjalan — tekan Tamat untuk berhenti','Session running — tap Finish to stop')); guard(); return; }
+  if (S.profile && TAB !== 'home') { go('home'); guard(); return; }
+  if (!S.profile && WZ.step > 0) { wzBack(); guard(); return; }
+  sheet(`<div class="ctr"><img src="icon.svg" style="width:72px;height:72px;border-radius:20px" alt=""><h2 style="margin-top:10px">${L('Keluar dari JomGerak?','Leave JomGerak?')}</h2>
+   <p class="mut">${L('Data anda selamat disimpan dalam telefon.','Your data is safely stored on this phone.')}</p></div>
+   <div class="grid2" style="margin-top:14px"><button class="btn soft" onclick="stayApp()">${L('Kekal','Stay')}</button><button class="btn ter" onclick="leaveApp()">${L('Ya, keluar','Yes, leave')}</button></div>`);
+  EXITASK = true;
+});
+function stayApp(){ EXITASK = false; closeSheet(); guard(); }
+function leaveApp(){ EXITASK = false; const o=$('#ovl'); if (o) o.remove(); try { window.close(); } catch(e){} setTimeout(()=>{ history.back(); toast(L('Tekan butang kembali sekali lagi untuk keluar','Press back once more to leave')); }, 150); }
+
+/* ---------- MULA ---------- */
+document.documentElement.lang = S.lang==='en'?'en':'ms';
+if (S.sess){ SESS = Object.assign({steps:0, last:0, lp:9.81, up:false, got:false, sensor:false}, S.sess); }
+render(); try { history.replaceState({jg:0}, ''); } catch(e){} guard(); splash();
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
